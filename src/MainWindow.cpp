@@ -11,6 +11,7 @@ MainWindow::MainWindow() : vf_x(1), vf_y(1)
 
 void MainWindow::Draw() const
 {
+    float menuHeight=0;
     // drawing menu
     if (ImGui::BeginMainMenuBar())
     {
@@ -27,6 +28,7 @@ void MainWindow::Draw() const
             if (ImGui::MenuItem("about")) {}
             ImGui::EndMenu();
         }
+        menuHeight = ImGui::GetWindowHeight(); 
         ImGui::EndMainMenuBar();
     }
 
@@ -37,7 +39,7 @@ void MainWindow::Draw() const
         ImGui::SetNextWindowPos(
             ImVec2(
                 0.0f,
-                0.0f
+                menuHeight
             )
         );
 
@@ -67,12 +69,13 @@ void MainWindow::Draw() const
     const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
     const float barHeight = 60.0f;
 
+    // command line
     ImGui::SetNextWindowPos(
-        ImVec2(0.0f, displaySize.y - barHeight)
+        ImVec2(panelWidth, displaySize.y - barHeight)
     );
 
     ImGui::SetNextWindowSize(
-        ImVec2(displaySize.x, barHeight)
+        ImVec2(displaySize.x- panelWidth, barHeight)
     );
 
     ImGui::Begin(
