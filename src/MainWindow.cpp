@@ -29,6 +29,75 @@ void MainWindow::Draw() const
         }
         ImGui::EndMainMenuBar();
     }
+
+    //tools on the right
+    const float panelWidth = 250.0f;
+        const auto size = window.getSize();
+
+        ImGui::SetNextWindowPos(
+            ImVec2(
+                0.0f,
+                0.0f
+            )
+        );
+
+        ImGui::SetNextWindowSize(
+            ImVec2(panelWidth, static_cast<float>(size.y))
+        );
+
+        ImGui::Begin(
+            "Tools",
+            nullptr,
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoResize
+        );
+
+        ImGui::Text("Editor Tools");
+        ImGui::Separator();
+
+        if (ImGui::Button("Select"))
+        {
+            // Select tool logic
+        }
+
+        ImGui::End();
+
+        static char inputText[256] = "";
+
+    const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
+    const float barHeight = 60.0f;
+
+    ImGui::SetNextWindowPos(
+        ImVec2(0.0f, displaySize.y - barHeight)
+    );
+
+    ImGui::SetNextWindowSize(
+        ImVec2(displaySize.x, barHeight)
+    );
+
+    ImGui::Begin(
+        "Input Bar",
+        nullptr,
+        ImGuiWindowFlags_NoTitleBar |
+        ImGuiWindowFlags_NoResize |
+        ImGuiWindowFlags_NoMove |
+        ImGuiWindowFlags_NoScrollbar
+    );
+    ImGui::SetNextItemWidth(-1.0f);
+
+    if (ImGui::InputText(
+            "##Input",
+            inputText,
+            sizeof(inputText),
+            ImGuiInputTextFlags_EnterReturnsTrue))
+    {
+        // The user pressed Enter.
+        // Process inputText here.
+
+        inputText[0] = '\0';
+    }
+
+    ImGui::End();
 }
 
 void MainWindow::Start()

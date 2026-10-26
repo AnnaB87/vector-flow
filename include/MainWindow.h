@@ -18,6 +18,8 @@ class MainWindow
     //whole program loop
     void Start();
     //void addShape(Shape&);
+    void Range(double x, double y);
+
 
     private:
     //size of window (base 1 x 1)
