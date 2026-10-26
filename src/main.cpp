@@ -8,5 +8,8 @@
 
 int main()
 {
+    MainWindow window;
+
+    window.Start();
     return 0;
 }

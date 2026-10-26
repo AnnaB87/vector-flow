@@ -1,4 +1,37 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <vector>
+#include <stdexcept>
+
+#include <SFML/Graphics.hpp>
+#include <imgui-SFML.h>
+#include <imgui.h>
+
+#include "Shape.h"
+
+class MainWindow
+{
+    public:
+    MainWindow();
+
+    //whole program loop
+    void Start();
+    //void addShape(Shape&);
+    void Range(double x, double y);
+
+
+    private:
+    //size of window (base 1 x 1)
+    double vf_x;
+    double vf_y;
+    //std::vector<Shape&> vf_shapes;
+
+    //drawing whole app
+    void Draw() const;
+
+    sf::RenderWindow window;
+    sf::Clock clock;
+};
+
 #endif //MAINWINDOW_H
