@@ -17,7 +17,6 @@ class Parser
 
         // maybe add mapping name of command with correct method
 
-        // for now all of them are vector - change later
         void handleRange(const std::vector<std::string>& args);
         void handleBackground(const std::vector<std::string>& args);
         void handleLine(const std::vector<std::string>& args);

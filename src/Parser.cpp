@@ -1,7 +1,6 @@
 #include "Parser.h"
 #include <iostream>
-#include <sstream>
-// #include <vector> // vs code has problems...
+#include <sstream> // used for tokenizing
 
 // constructor - later
 
@@ -88,6 +87,40 @@ bool Parser::parseCommand(const std::string& input)
     return true;
 }
 
+// === HELPERS ===
+double Parser::parseNumber(const std::string& str)
+{
+    std::stringstream ss(str);
+    double val;
+    ss >> val;
+    if (ss.fail() || !ss.eof()) {
+        throw std::invalid_argument("invalid number format");
+    }
+    return val;
+}
+
+unsigned int Parser::parseHexColor(const std::string& str)
+{
+    std::string clean = str;
+    if(!clean.empty() && clean[0] == '#')
+        clean.erase(0,1);
+
+    unsigned int result = 0;
+    std::stringstream ss(clean);
+    ss >> std::hex >> result;
+
+    if (ss.fail() || !ss.eof()) {
+        throw std::invalid_argument("invalid hex color format");
+    }
+
+    return result;
+}
+
+bool Parser::isAllKeyword(const std::string& str)
+{
+    return (str == "all");
+}
+
 std::vector<std::string> Parser::tokenize(const std::string& str)
 {
     std::vector<std::string> tokens;
@@ -101,3 +134,4 @@ std::vector<std::string> Parser::tokenize(const std::string& str)
 
     return tokens;
 }
+
