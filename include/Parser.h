@@ -2,20 +2,24 @@
 #define PARSER_H
 #include <string>
 #include <vector>
+#include <map>
+#include <functional>
 
 class Scene; // foward declaration - class that is responsible for objects and scene
 
 class Parser
 {
     public:
-        explicit Parser(Scene& sceneInstance) : scene(sceneInstance) {}
+        explicit Parser(Scene& sceneInstance);
         // main method - takes the raw text and parse it
         bool parseCommand(const std::string& input);
 
     private:
         Scene& scene;
 
-        // maybe add mapping name of command with correct method
+        std::map<std::string, std::function<void(const std::vector<std::string>&)>> commandMap;
+
+        void registerCommands();
 
         void handleRange(const std::vector<std::string>& args);
         void handleBackground(const std::vector<std::string>& args);
