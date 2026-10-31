@@ -1,0 +1,17 @@
+#pragma once
+#include "Shape.h"
+#include <cmath>
+
+class Ellipse : public Shape{
+    private:
+        sf::Vector2f center; //środek elipsy
+        float radiusX; //pozioma półoś
+        float radiusY; //pionowa półoś
+
+    public:
+        //konstruktor
+        Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth = 1.0f);
+
+        //funkcja draw
+        void draw(sf::RenderTarget& target) const override;
+};
