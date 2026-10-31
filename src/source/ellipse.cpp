@@ -1,0 +1,27 @@
+#include "Ellipse.h"
+
+//konstruktor
+Ellipse::Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), center(center), radiusX(radiusX), radiusY(radiusY) {}
+
+//funckja draw
+void Ellipse::draw(sf::RenderTarget& target) const{
+    const int pointCount = 100;
+
+    sf::ConvexShape shape(static_cast<std::size_t>(pointCount));
+
+    for (int i = 0; i < pointCount; ++i){
+        float a = 2.f * 3.14159265f * i / pointCount;
+
+        shape.setPoint(i, {radiusX + radiusX * std::cos(a), radiusY + radiusY * std::sin(a)});
+    }
+
+    shape.setOrigin({radiusX, radiusY});
+    shape.setPosition(center);
+    shape.setRotation(sf::degrees(angle));
+
+    shape.setFillColor(fillColor);
+    shape.setOutlineColor(color);
+    shape.setOutlineThickness(outlineWidth);
+
+    target.draw(shape);
+}
