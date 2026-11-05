@@ -133,11 +133,10 @@ void Parser::handleEllipse(const std::vector<std::string>& args)
     
     scene.addEllipse(x, y, rx, ry, c);
 }
-// here it doesn't take color as it is written in pdf -> add maybe?
 void Parser::handleArc(const std::vector<std::string>& args)
 {
-    if(args.size() != 7)
-        throw std::invalid_argument("Command *arc* requires 6 args: x, y, rx, ry, b, e.");
+    if(args.size() != 8)
+        throw std::invalid_argument("Command *arc* requires 6 args: x, y, rx, ry, b, e, c.");
     
     double x = parseNumber(args[1]);
     double y = parseNumber(args[2]);
@@ -145,8 +144,9 @@ void Parser::handleArc(const std::vector<std::string>& args)
     double ry = parseNumber(args[4]);
     double b = parseNumber(args[5]);
     double e = parseNumber(args[6]);
+    sf::Color c = parseHexColor(args[7]);
     
-    scene.addArc(x, y, rx, ry, b, e); // maybe color???
+    scene.addArc(x, y, rx, ry, b, e, c);
 }
 void Parser::handleFill(const std::vector<std::string>& args)
 {
@@ -160,7 +160,7 @@ void Parser::handleFill(const std::vector<std::string>& args)
     }
     else
     {
-        int id = (int)parseNumber(args[1]);
+        int id = static_cast<int>(parseNumber(args[1]));
         scene.fillObj(id, c);
     }
 }
@@ -175,7 +175,7 @@ void Parser::handleDelete(const std::vector<std::string>& args)
     }
     else
     {
-        int id = (int)parseNumber(args[1]);
+        int id = static_cast<int>(parseNumber(args[1]));
         scene.deleteObj(id);
     }
 }
@@ -192,7 +192,7 @@ void Parser::handleMove(const std::vector<std::string>& args)
     }
     else
     {
-        int id = (int)parseNumber(args[1]);
+        int id = static_cast<int>(parseNumber(args[1]));
         scene.moveObj(id, x, y);
     }
 }
@@ -210,7 +210,7 @@ void Parser::handleRotate(const std::vector<std::string>& args)
     }
     else
     {
-        int id = (int)parseNumber(args[1]);
+        int id = static_cast<int>(parseNumber(args[1]));
         scene.rotateObj(id, x, y, a);
     }
 }
@@ -225,7 +225,7 @@ void Parser::handleShow(const std::vector<std::string>& args)
     }
     else
     {
-        int id = (int)parseNumber(args[1]);
+        int id = static_cast<int>(parseNumber(args[1]));
         scene.showObj(id);
     }
 }
@@ -259,8 +259,8 @@ void Parser::handleSave(const std::vector<std::string>& args)
     if(args.size() != 4)
         throw std::invalid_argument("Command *save* requires 3 args: w, h, file.");
     
-    double w = parseNumber(args[1]);
-    double h = parseNumber(args[2]);
+    unsigned int w = static_cast<unsigned int>(parseNumber(args[1]));
+    unsigned int h = static_cast<unsigned int>(parseNumber(args[2]));
     std::string file = args[3];
     
     scene.save(w, h, file);
