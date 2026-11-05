@@ -18,7 +18,7 @@ class Scene
         void addRectangle(double x1, double y1, double x2, double y2, sf::Color color);
         void addCircle(double x, double y, double r, sf::Color color);
         void addEllipse(double x, double y, double rx, double ry, sf::Color color);
-        void addArc(double x, double y, double rx, double ry, double b, double e);
+        void addArc(double x, double y, double rx, double ry, double b, double e, sf::Color color);
 
         // changing shapes
         void fillObj(int id, sf::Color color);
@@ -37,7 +37,7 @@ class Scene
         // files
         void write(const std::string& file);
         void read(const std::string& file);
-        void save(double w, double h, const std::string& file);
+        void save(unsigned int w, unsigned int h, const std::string& file);
 
         void draw(sf::RenderTarget& target) const;
 
