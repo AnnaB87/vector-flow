@@ -4,8 +4,8 @@
 #include <vector>
 #include <map>
 #include <functional>
-
-class Scene; // foward declaration - class that is responsible for objects and scene
+#include <SFML/Graphics.hpp>
+#include "Scene.h"
 
 class Parser
 {
@@ -40,7 +40,7 @@ class Parser
 
         // helpers
         double parseNumber(const std::string& str);
-        unsigned int parseHexColor(const std::string& str);
+        sf::Color parseHexColor(const std::string& str);
         bool isAllKeyword(const std::string& str);
         std::vector<std::string> tokenize(const std::string& str);
 };

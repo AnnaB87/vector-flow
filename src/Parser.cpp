@@ -70,9 +70,7 @@ void Parser::handleRange(const std::vector<std::string>& args)
     double x2 = parseNumber(args[3]);
     double y2 = parseNumber(args[4]);
 
-    // handed over to Scene
-    // example:
-    // scene.setRange(x1, y1, x2, y2);
+    scene.setRange(x1, y1, x2, y2);
 
 }
 void Parser::handleBackground(const std::vector<std::string>& args)
@@ -80,8 +78,9 @@ void Parser::handleBackground(const std::vector<std::string>& args)
     if(args.size() != 2)
         throw std::invalid_argument("Command *background* requires 1 arg: c.");
     
-    unsigned int c = parseHexColor(args[1]);
-    // handed over to Scene
+    sf::Color c = parseHexColor(args[1]);
+    
+    scene.setBackground(c);
 }
 void Parser::handleLine(const std::vector<std::string>& args)
 {
@@ -92,8 +91,9 @@ void Parser::handleLine(const std::vector<std::string>& args)
     double y1 = parseNumber(args[2]);
     double x2 = parseNumber(args[3]);
     double y2 = parseNumber(args[4]);
-    unsigned int c = parseHexColor(args[5]);
-    // handed over to Scene
+    sf::Color c = parseHexColor(args[5]);
+    
+    scene.addLine(x1, y1, x2, y2, c);
 }
 void Parser::handleRectangle(const std::vector<std::string>& args)
 {
@@ -104,8 +104,9 @@ void Parser::handleRectangle(const std::vector<std::string>& args)
     double y1 = parseNumber(args[2]);
     double x2 = parseNumber(args[3]);
     double y2 = parseNumber(args[4]);
-    unsigned int c = parseHexColor(args[5]);
-    // handed over to Scene
+    sf::Color c = parseHexColor(args[5]);
+    
+    scene.addRectangle(x1, y1, x2, y2, c);
 }
 void Parser::handleCircle(const std::vector<std::string>& args)
 {
@@ -115,8 +116,9 @@ void Parser::handleCircle(const std::vector<std::string>& args)
     double x = parseNumber(args[1]);
     double y = parseNumber(args[2]);
     double r = parseNumber(args[3]);
-    unsigned int c = parseHexColor(args[4]);
-    // handed over to Scene
+    sf::Color c = parseHexColor(args[4]);
+    
+    scene.addCircle(x, y, r, c);
 }
 void Parser::handleEllipse(const std::vector<std::string>& args)
 {
@@ -127,8 +129,9 @@ void Parser::handleEllipse(const std::vector<std::string>& args)
     double y = parseNumber(args[2]);
     double rx = parseNumber(args[3]);
     double ry = parseNumber(args[4]);
-    unsigned int c = parseHexColor(args[5]);
-    // handed over to Scene
+    sf::Color c = parseHexColor(args[5]);
+    
+    scene.addEllipse(x, y, rx, ry, c);
 }
 // here it doesn't take color as it is written in pdf -> add maybe?
 void Parser::handleArc(const std::vector<std::string>& args)
@@ -142,22 +145,23 @@ void Parser::handleArc(const std::vector<std::string>& args)
     double ry = parseNumber(args[4]);
     double b = parseNumber(args[5]);
     double e = parseNumber(args[6]);
-    // handed over to Scene
+    
+    scene.addArc(x, y, rx, ry, b, e); // maybe color???
 }
 void Parser::handleFill(const std::vector<std::string>& args)
 {
     if(args.size() != 3)
         throw std::invalid_argument("Command *fill* requires 2 args: id, c.");
 
-    unsigned int c = parseHexColor(args[2]);
+    sf::Color c = parseHexColor(args[2]);
     if(isAllKeyword(args[1]))
     {
-        // handed over to Scene
+        scene.fillAll(c);
     }
     else
     {
-        double id = parseNumber(args[1]);
-        // handed over to Scene
+        int id = (int)parseNumber(args[1]);
+        scene.fillObj(id, c);
     }
 }
 void Parser::handleDelete(const std::vector<std::string>& args)
@@ -167,12 +171,12 @@ void Parser::handleDelete(const std::vector<std::string>& args)
     
     if(isAllKeyword(args[1]))
     {
-        // handed over to Scene
+        scene.deleteAll();
     }
     else
     {
-        double id = parseNumber(args[1]);
-        // handed over to Scene
+        int id = (int)parseNumber(args[1]);
+        scene.deleteObj(id);
     }
 }
 void Parser::handleMove(const std::vector<std::string>& args)
@@ -184,12 +188,12 @@ void Parser::handleMove(const std::vector<std::string>& args)
     double y = parseNumber(args[3]);
     if(isAllKeyword(args[1]))
     {
-        // handed over to Scene
+        scene.moveAll(x, y);
     }
     else
     {
-        double id = parseNumber(args[1]);
-        // handed over to Scene
+        int id = (int)parseNumber(args[1]);
+        scene.moveObj(id, x, y);
     }
 }
 void Parser::handleRotate(const std::vector<std::string>& args)
@@ -202,12 +206,12 @@ void Parser::handleRotate(const std::vector<std::string>& args)
     double a = parseNumber(args[4]);
     if(isAllKeyword(args[1]))
     {
-        // handed over to Scene
+        scene.rotateAll(x, y, a);
     }
     else
     {
-        double id = parseNumber(args[1]);
-        // handed over to Scene
+        int id = (int)parseNumber(args[1]);
+        scene.rotateObj(id, x, y, a);
     }
 }
 void Parser::handleShow(const std::vector<std::string>& args)
@@ -217,12 +221,12 @@ void Parser::handleShow(const std::vector<std::string>& args)
     
     if(isAllKeyword(args[1]))
     {
-        // handed over to Scene
+        scene.showAll();
     }
     else
     {
-        double id = parseNumber(args[1]);
-        // handed over to Scene
+        int id = (int)parseNumber(args[1]);
+        scene.showObj(id);
     }
 }
 void Parser::handleClear(const std::vector<std::string>& args)
@@ -230,7 +234,7 @@ void Parser::handleClear(const std::vector<std::string>& args)
     if(args.size() != 1)
         throw std::invalid_argument("Command *clear* requires 0 arg.");
     
-    // handed over to Scene
+    scene.clear();
 }
 void Parser::handleWrite(const std::vector<std::string>& args)
 {
@@ -238,7 +242,8 @@ void Parser::handleWrite(const std::vector<std::string>& args)
         throw std::invalid_argument("Command *write* requires 1 args: file.");
     
     std::string file = args[1];
-    // handed over to Scene
+    
+    scene.write(file);
 }
 void Parser::handleRead(const std::vector<std::string>& args)
 {
@@ -246,7 +251,8 @@ void Parser::handleRead(const std::vector<std::string>& args)
         throw std::invalid_argument("Command *read* requires 1 args: file.");
     
     std::string file = args[1];
-    // handed over to Scene
+    
+    scene.read(file);
 }
 void Parser::handleSave(const std::vector<std::string>& args)
 {
@@ -256,7 +262,8 @@ void Parser::handleSave(const std::vector<std::string>& args)
     double w = parseNumber(args[1]);
     double h = parseNumber(args[2]);
     std::string file = args[3];
-    // handed over to Scene
+    
+    scene.save(w, h, file);
 }
 
 // === HELPERS ===
@@ -271,7 +278,7 @@ double Parser::parseNumber(const std::string& str)
     return val;
 }
 
-unsigned int Parser::parseHexColor(const std::string& str)
+sf::Color Parser::parseHexColor(const std::string& str)
 {
     std::string clean = str;
     if(!clean.empty() && clean[0] == '#')
@@ -285,7 +292,9 @@ unsigned int Parser::parseHexColor(const std::string& str)
         throw std::invalid_argument("invalid hex color format");
     }
 
-    return result;
+    sf::Color color((result >> 16) & 0xFF, (result >> 8) & 0xFF, result & 0xFF);
+
+    return color;
 }
 
 bool Parser::isAllKeyword(const std::string& str)
