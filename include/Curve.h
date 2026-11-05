@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CURVE_H
+#define CURVE_H
 #include "Shape.h"
 #include <cmath>
 #include <vector>
@@ -18,3 +19,5 @@ class Curve : public Shape {
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;    
 };
+
+#endif // CURVE_H

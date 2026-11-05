@@ -1,4 +1,6 @@
-#pragma once
+#ifndef SQUARE_H
+#define SQUARE_H
+
 #include "Shape.h"
 
 class Square : public Shape{
@@ -13,3 +15,5 @@ class Square : public Shape{
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
 };
+
+#endif //SQUARE_H

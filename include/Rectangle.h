@@ -1,4 +1,6 @@
-#pragma once
+#ifndef RECT_H
+#define RECT_H
+
 #include "Shape.h"
 
 class Rectangle : public Shape{
@@ -13,3 +15,5 @@ class Rectangle : public Shape{
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
 };
+
+#endif //RECT_H
