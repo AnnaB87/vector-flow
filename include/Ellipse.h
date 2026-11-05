@@ -1,4 +1,6 @@
-#pragma once
+#ifndef ELLIPSE_H
+#define ELLIPSE_H
+
 #include "Shape.h"
 #include <cmath>
 
@@ -15,3 +17,5 @@ class Ellipse : public Shape{
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
 };
+
+#endif //ELLIPSE_H

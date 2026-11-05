@@ -1,4 +1,6 @@
-#pragma once
+#ifndef CIRCLE_H
+#define CIRCLE_H
+
 #include "Shape.h"
 
 class Circle : public Shape {
@@ -13,3 +15,5 @@ class Circle : public Shape {
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;
 };
+
+#endif //CIRCLE_H

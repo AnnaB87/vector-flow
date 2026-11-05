@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CURVE_H
+#define CURVE_H
 #include "Shape.h"
 #include <cmath>
 #include <vector>

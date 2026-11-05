@@ -1,4 +1,6 @@
-#pragma once
+#ifndef LINE_H
+#define LINE_H
+
 #include "Shape.h"
 #include <cmath>
 #include <algorithm>
@@ -15,3 +17,5 @@ class Line : public Shape{
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
 };
+
+#endif //LINE_H
