@@ -22,7 +22,10 @@ void Curve::draw(sf::RenderTarget& target) const{
 
         sf::Vector2f point(center.x + radiusX * std::cos(a), center.y - radiusY * std::sin(a));
 
-        vertices.emplace_back(transform.transformPoint(point), color);
+        sf::Vertex vertex;
+        vertex.position = transform.transformPoint(point);
+        vertex.color = color;
+        vertices.push_back(vertex);
     }
 
     target.draw(vertices.data(), vertices.size(), sf::PrimitiveType::LineStrip);

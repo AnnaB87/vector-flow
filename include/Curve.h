@@ -19,3 +19,5 @@ class Curve : public Shape {
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;    
 };
+
+#endif // CURVE_H
