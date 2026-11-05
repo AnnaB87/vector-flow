@@ -1,5 +1,5 @@
-#define SHAPE_H
 #ifndef SHAPE_H
+#define SHAPE_H
 
 #include <SFML/Graphics.hpp>
 #include <iostream>
@@ -16,7 +16,7 @@ class Shape {
     
     public: 
         //konstruktor
-        Shape(int id, Color color, float outlineWidth = 1.0f);
+        Shape(int id, sf::Color color, float outlineWidth = 1.0f);
         //destruktor 
         virtual ~Shape() = default;
 
