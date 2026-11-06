@@ -65,10 +65,10 @@ void Parser::handleRange(const std::vector<std::string>& args)
     if(args.size() != 5)
         throw std::invalid_argument("Command *range* requires 4 args: x1, y1, x2, y2.");
     
-    double x1 = parseNumber(args[1]);
-    double y1 = parseNumber(args[2]);
-    double x2 = parseNumber(args[3]);
-    double y2 = parseNumber(args[4]);
+    float x1 = parseNumber(args[1]);
+    float y1 = parseNumber(args[2]);
+    float x2 = parseNumber(args[3]);
+    float y2 = parseNumber(args[4]);
 
     scene.setRange(x1, y1, x2, y2);
 
@@ -87,10 +87,10 @@ void Parser::handleLine(const std::vector<std::string>& args)
     if(args.size() != 6)
         throw std::invalid_argument("Command *line* requires 5 args: x1, y1, x2, y2, c.");
     
-    double x1 = parseNumber(args[1]);
-    double y1 = parseNumber(args[2]);
-    double x2 = parseNumber(args[3]);
-    double y2 = parseNumber(args[4]);
+    float x1 = parseNumber(args[1]);
+    float y1 = parseNumber(args[2]);
+    float x2 = parseNumber(args[3]);
+    float y2 = parseNumber(args[4]);
     sf::Color c = parseHexColor(args[5]);
     
     scene.addLine(x1, y1, x2, y2, c);
@@ -100,10 +100,10 @@ void Parser::handleRectangle(const std::vector<std::string>& args)
     if(args.size() != 6)
         throw std::invalid_argument("Command *rectangle* requires 5 args: x1, y1, x2, y2, c.");
     
-    double x1 = parseNumber(args[1]);
-    double y1 = parseNumber(args[2]);
-    double x2 = parseNumber(args[3]);
-    double y2 = parseNumber(args[4]);
+    float x1 = parseNumber(args[1]);
+    float y1 = parseNumber(args[2]);
+    float x2 = parseNumber(args[3]);
+    float y2 = parseNumber(args[4]);
     sf::Color c = parseHexColor(args[5]);
     
     scene.addRectangle(x1, y1, x2, y2, c);
@@ -113,9 +113,9 @@ void Parser::handleCircle(const std::vector<std::string>& args)
     if(args.size() != 5)
         throw std::invalid_argument("Command *circle* requires 4 args: x, y, r, c.");
     
-    double x = parseNumber(args[1]);
-    double y = parseNumber(args[2]);
-    double r = parseNumber(args[3]);
+    float x = parseNumber(args[1]);
+    float y = parseNumber(args[2]);
+    float r = parseNumber(args[3]);
     sf::Color c = parseHexColor(args[4]);
     
     scene.addCircle(x, y, r, c);
@@ -125,10 +125,10 @@ void Parser::handleEllipse(const std::vector<std::string>& args)
     if(args.size() != 6)
         throw std::invalid_argument("Command *ellipse* requires 5 args: x, y, rx, ry, c.");
     
-    double x = parseNumber(args[1]);
-    double y = parseNumber(args[2]);
-    double rx = parseNumber(args[3]);
-    double ry = parseNumber(args[4]);
+    float x = parseNumber(args[1]);
+    float y = parseNumber(args[2]);
+    float rx = parseNumber(args[3]);
+    float ry = parseNumber(args[4]);
     sf::Color c = parseHexColor(args[5]);
     
     scene.addEllipse(x, y, rx, ry, c);
@@ -138,12 +138,12 @@ void Parser::handleArc(const std::vector<std::string>& args)
     if(args.size() != 8)
         throw std::invalid_argument("Command *arc* requires 6 args: x, y, rx, ry, b, e, c.");
     
-    double x = parseNumber(args[1]);
-    double y = parseNumber(args[2]);
-    double rx = parseNumber(args[3]);
-    double ry = parseNumber(args[4]);
-    double b = parseNumber(args[5]);
-    double e = parseNumber(args[6]);
+    float x = parseNumber(args[1]);
+    float y = parseNumber(args[2]);
+    float rx = parseNumber(args[3]);
+    float ry = parseNumber(args[4]);
+    float b = parseNumber(args[5]);
+    float e = parseNumber(args[6]);
     sf::Color c = parseHexColor(args[7]);
     
     scene.addArc(x, y, rx, ry, b, e, c);
@@ -184,8 +184,8 @@ void Parser::handleMove(const std::vector<std::string>& args)
     if(args.size() != 4)
         throw std::invalid_argument("Command *move* requires 3 args: id, x, y.");
     
-    double x = parseNumber(args[2]);
-    double y = parseNumber(args[3]);
+    float x = parseNumber(args[2]);
+    float y = parseNumber(args[3]);
     if(isAllKeyword(args[1]))
     {
         scene.moveAll(x, y);
@@ -201,9 +201,9 @@ void Parser::handleRotate(const std::vector<std::string>& args)
     if(args.size() != 5)
         throw std::invalid_argument("Command *rotate* requires 4 args: id, x, y, a.");
     
-    double x = parseNumber(args[2]);
-    double y = parseNumber(args[3]);
-    double a = parseNumber(args[4]);
+    float x = parseNumber(args[2]);
+    float y = parseNumber(args[3]);
+    float a = parseNumber(args[4]);
     if(isAllKeyword(args[1]))
     {
         scene.rotateAll(x, y, a);
@@ -267,10 +267,10 @@ void Parser::handleSave(const std::vector<std::string>& args)
 }
 
 // === HELPERS ===
-double Parser::parseNumber(const std::string& str)
+float Parser::parseNumber(const std::string& str)
 {
     std::stringstream ss(str);
-    double val;
+    float val;
     ss >> val;
     if (ss.fail() || !ss.eof()) {
         throw std::invalid_argument("invalid number format");
