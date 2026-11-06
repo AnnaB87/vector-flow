@@ -10,7 +10,7 @@ Scene::Scene()
     : x1_range(0), x2_range(1), y1_range(0), y2_range(0), 
       backgroundColor(sf::Color::Black), nextId(1) {}
 
-void Scene::setRange(double x1, double y1, double x2, double y2)
+void Scene::setRange(float x1, float y1, float x2, float y2)
 {
     x1_range = x1;
     y1_range = y1;
@@ -23,25 +23,25 @@ void Scene::setBackground(sf::Color color)
 }
 
 // creating shapes
-void Scene::addLine(double x1, double y1, double x2, double y2, sf::Color color)
+void Scene::addLine(float x1, float y1, float x2, float y2, sf::Color color)
 {
     shapes.push_back(std::make_unique<Line>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(x2, y2), color));
 }
-void Scene::addRectangle(double x1, double y1, double x2, double y2, sf::Color color)
+void Scene::addRectangle(float x1, float y1, float x2, float y2, sf::Color color)
 {
-    double width = x2 - x1;
-    double height = y2 - y1;
+    float width = x2 - x1;
+    float height = y2 - y1;
     shapes.push_back(std::make_unique<Rectangle>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(width, height), color));
 }
-void Scene::addEllipse(double x, double y, double rx, double ry, sf::Color color)
+void Scene::addEllipse(float x, float y, float rx, float ry, sf::Color color)
 {
     shapes.push_back(std::make_unique<Ellipse>(nextId++, sf::Vector2f(x, y), rx, ry, color));
 }
-void Scene::addCircle(double x, double y, double r, sf::Color color)
+void Scene::addCircle(float x, float y, float r, sf::Color color)
 {
     addEllipse(x, y, r, r, color);
 }
-void Scene::addArc(double x, double y, double rx, double ry, double b, double e, sf::Color color)
+void Scene::addArc(float x, float y, float rx, float ry, float b, float e, sf::Color color)
 {
     shapes.push_back(std::make_unique<Curve>(nextId++, sf::Vector2f(x, y), rx, ry, b, e, color));
 }
@@ -65,24 +65,26 @@ void Scene::fillAll(sf::Color color)
 }
 void Scene::deleteObj(int id)
 {
-    shapes.erase(shapes.begin() + (id-1)); // not sure id id-1
+    shapes.erase(std::remove_if(
+        shapes.begin(), shapes.end(), 
+        [id](const std::unique_ptr<Shape>& s){
+            return s->getId() == id;
+        }), 
+        shapes.end());
 }
 void Scene::deleteAll()
 {
-    for(auto& s : shapes)
-    {
-        shapes.pop_back();
-    }
+    shapes.clear();
 }
-void Scene::moveObj(int id, double x, double y)
+void Scene::moveObj(int id, float x, float y)
 {
     // needed shape->move
 }
-void Scene::moveAll(double x, double y)
+void Scene::moveAll(float x, float y)
 {
     // needed shape->move
 }
-void Scene::rotateObj(int id, double x, double y, double a)
+void Scene::rotateObj(int id, float x, float y, float a)
 {
     for(auto& s : shapes)
     {
@@ -93,7 +95,7 @@ void Scene::rotateObj(int id, double x, double y, double a)
         }
     }
 }
-void Scene::rotateAll(double x, double y, double a)
+void Scene::rotateAll(float x, float y, float a)
 {
     for(auto& s : shapes)
         s->setAngle(s->getAngle() + a);    
@@ -137,7 +139,12 @@ void Scene::write(const std::string& file)
         return;
     }
 
-    // emm, do something? :D 
+    outFile << "range " << x1_range << " " << y1_range << " " << x2_range << " " << y2_range << "\n";
+    outFile << "background " << std::hex << (int)backgroundColor.r << (int)backgroundColor.g << (int)backgroundColor.b << std::dec << "\n";
+    for(const auto& s : shapes)
+    {
+        // method toString from shpes
+    }
 
     outFile.close();
 }
@@ -149,13 +156,29 @@ void Scene::read(const std::string& file)
         return;
     }
 
-    // emm, do something? :D 
+    // reading lines that have commands?
 
     inFile.close();    
 }
 void Scene::save(unsigned int w, unsigned int h, const std::string& file)
 {
-    // ignore for now
+    sf::RenderTexture renderTexture;
+    
+    if (!renderTexture.resize({w, h})) {
+        std::cerr << "Cannot create texture render." << std::endl;
+        return;
+    }
+
+    renderTexture.clear(backgroundColor);
+    draw(renderTexture);
+    renderTexture.display();
+
+    sf::Texture texture = renderTexture.getTexture();
+    sf::Image image = texture.copyToImage();
+
+    if (!image.saveToFile(file)) {
+        std::cerr << "Failed to save file: " << file << std::endl;
+    }
 }
 
 void Scene::draw(sf::RenderTarget& target) const

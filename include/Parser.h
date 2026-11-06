@@ -39,7 +39,7 @@ class Parser
         void handleSave(const std::vector<std::string>& args);
 
         // helpers
-        double parseNumber(const std::string& str);
+        float parseNumber(const std::string& str);
         sf::Color parseHexColor(const std::string& str);
         bool isAllKeyword(const std::string& str);
         std::vector<std::string> tokenize(const std::string& str);
