@@ -1,7 +1,8 @@
 #include "Ellipse.h"
 
 //konstruktor
-Ellipse::Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), center(center), radiusX(radiusX), radiusY(radiusY) {}
+Ellipse::Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth) 
+: Shape(id, color, outlineWidth), center(center), radiusX(radiusX), radiusY(radiusY) {}
 
 //funckja draw
 void Ellipse::draw(sf::RenderTarget& target) const{
