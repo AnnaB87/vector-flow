@@ -17,6 +17,7 @@ void Scene::setRange(float x1, float y1, float x2, float y2)
     x2_range = x2;
     y2_range = y2;
 }
+
 void Scene::setBackground(sf::Color color)
 {
     backgroundColor = color;
@@ -27,20 +28,24 @@ void Scene::addLine(float x1, float y1, float x2, float y2, sf::Color color)
 {
     shapes.push_back(std::make_unique<Line>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(x2, y2), color));
 }
+
 void Scene::addRectangle(float x1, float y1, float x2, float y2, sf::Color color)
 {
     float width = x2 - x1;
     float height = y2 - y1;
     shapes.push_back(std::make_unique<Rectangle>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(width, height), color));
 }
+
 void Scene::addEllipse(float x, float y, float rx, float ry, sf::Color color)
 {
     shapes.push_back(std::make_unique<Ellipse>(nextId++, sf::Vector2f(x, y), rx, ry, color));
 }
+
 void Scene::addCircle(float x, float y, float r, sf::Color color)
 {
     addEllipse(x, y, r, r, color);
 }
+
 void Scene::addArc(float x, float y, float rx, float ry, float b, float e, sf::Color color)
 {
     shapes.push_back(std::make_unique<Curve>(nextId++, sf::Vector2f(x, y), rx, ry, b, e, color));
@@ -58,11 +63,13 @@ void Scene::fillObj(int id, sf::Color color)
         }
     }
 }
+
 void Scene::fillAll(sf::Color color)
 {
     for(auto& s : shapes)
         s->setFillColor(color);
 }
+
 void Scene::deleteObj(int id)
 {
     shapes.erase(std::remove_if(
@@ -72,18 +79,22 @@ void Scene::deleteObj(int id)
         }), 
         shapes.end());
 }
+
 void Scene::deleteAll()
 {
     shapes.clear();
 }
+
 void Scene::moveObj(int id, float x, float y)
 {
     // needed shape->move
 }
+
 void Scene::moveAll(float x, float y)
 {
     // needed shape->move
 }
+
 void Scene::rotateObj(int id, float x, float y, float a)
 {
     for(auto& s : shapes)
@@ -95,6 +106,7 @@ void Scene::rotateObj(int id, float x, float y, float a)
         }
     }
 }
+
 void Scene::rotateAll(float x, float y, float a)
 {
     for(auto& s : shapes)
@@ -115,6 +127,7 @@ void Scene::showObj(int id)
         }
     }
 }
+
 void Scene::showAll()
 {
     for (auto& s : shapes)
@@ -148,6 +161,7 @@ void Scene::write(const std::string& file)
 
     outFile.close();
 }
+
 void Scene::read(const std::string& file)
 {
     std::ifstream inFile(file);
@@ -160,6 +174,7 @@ void Scene::read(const std::string& file)
 
     inFile.close();    
 }
+
 void Scene::save(unsigned int w, unsigned int h, const std::string& file)
 {
     sf::RenderTexture renderTexture;
