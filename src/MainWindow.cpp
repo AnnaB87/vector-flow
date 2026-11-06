@@ -1,7 +1,7 @@
 #include "MainWindow.h"
 #include <iostream>
 
-MainWindow::MainWindow() : vf_x(1), vf_y(1)
+MainWindow::MainWindow(Scene& s) : vf_x(1), vf_y(1), vf_scene(s)
 {
     window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
     window.setFramerateLimit(144);
@@ -9,7 +9,7 @@ MainWindow::MainWindow() : vf_x(1), vf_y(1)
         std::cerr << "Nie udalo sie otworzyc okna";
 }
 
-void MainWindow::Draw() const
+void MainWindow::Draw()
 {
     float windowHeight = ImGui::GetWindowHeight();
     float menuHeight=0;
@@ -131,6 +131,10 @@ void MainWindow::Draw() const
     }
 
     ImGui::End();
+
+    //drawing scene
+
+    vf_scene.draw(window);
 }
 
 void MainWindow::Start()

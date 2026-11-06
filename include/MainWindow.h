@@ -8,12 +8,13 @@
 #include <imgui-SFML.h>
 #include <imgui.h>
 
+#include "Scene.h"
 #include "Shape.h"
 
 class MainWindow
 {
     public:
-    MainWindow();
+    MainWindow(Scene& s);
 
     //whole program loop
     void Start();
@@ -28,10 +29,12 @@ class MainWindow
     //std::vector<Shape&> vf_shapes;
 
     //drawing whole app
-    void Draw() const;
+    void Draw();
 
     sf::RenderWindow window;
     sf::Clock clock;
+
+    Scene& vf_scene;
 };
 
 #endif //MAINWINDOW_H

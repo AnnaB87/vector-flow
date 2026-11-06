@@ -8,8 +8,8 @@
 
 int main()
 {
-    MainWindow window;
-
+    Scene scene;
+    MainWindow window(scene);
     window.Start();
     return 0;
 }
