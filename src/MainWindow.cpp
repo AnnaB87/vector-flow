@@ -11,6 +11,7 @@ MainWindow::MainWindow() : vf_x(1), vf_y(1)
 
 void MainWindow::Draw() const
 {
+    float windowHeight = ImGui::GetWindowHeight();
     float menuHeight=0;
     // drawing menu
     if (ImGui::BeginMainMenuBar())
@@ -38,7 +39,7 @@ void MainWindow::Draw() const
 
         ImGui::SetNextWindowPos(
             ImVec2(
-                0.0f,
+                static_cast<float>(size.x) - panelWidth,
                 menuHeight
             )
         );
@@ -54,13 +55,42 @@ void MainWindow::Draw() const
             ImGuiWindowFlags_NoResize
         );
 
-        ImGui::Text("Editor Tools");
+        float contentHeight = ImGui::GetWindowHeight()
+            - ImGui::GetStyle().WindowPadding.y * 2
+            - ImGui::GetFrameHeightWithSpacing();
+
+        float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
+
+        ImGui::SetCursorPosY(contentHeight - toolsHeight);
+
+        ImGui::Separator();
+        ImGui::Text("Tools list");
         ImGui::Separator();
 
-        if (ImGui::Button("Select"))
-        {
-            // Select tool logic
-        }
+        ImGui::Text("range");
+        ImGui::Text("background");
+        ImGui::Text("line");
+        ImGui::Text("rectangle");
+        ImGui::Text("circle");
+        ImGui::Text("ellipse");
+        ImGui::Text("arc");
+
+        ImGui::Separator();
+
+        ImGui::Text("fill");
+        ImGui::Text("delete");
+        ImGui::Text("move");
+        ImGui::Text("rotate");
+        ImGui::Text("show");
+        ImGui::Text("clear");
+
+        ImGui::Separator();
+
+        ImGui::Text("write");
+        ImGui::Text("read");
+        ImGui::Text("save");
+
+        ImGui::Separator();
 
         ImGui::End();
 
@@ -71,7 +101,7 @@ void MainWindow::Draw() const
 
     // command line
     ImGui::SetNextWindowPos(
-        ImVec2(panelWidth, displaySize.y - barHeight)
+        ImVec2(0, displaySize.y - barHeight)
     );
 
     ImGui::SetNextWindowSize(
