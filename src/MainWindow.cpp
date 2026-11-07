@@ -55,6 +55,8 @@ void MainWindow::Draw()
             ImGuiWindowFlags_NoResize
         );
 
+        vf_scene.infoObj();
+
         float contentHeight = ImGui::GetWindowHeight()
             - ImGui::GetStyle().WindowPadding.y * 2
             - ImGui::GetFrameHeightWithSpacing();

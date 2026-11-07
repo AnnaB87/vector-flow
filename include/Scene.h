@@ -40,6 +40,7 @@ class Scene
         void save(unsigned int w, unsigned int h, const std::string& file);
 
         void draw(sf::RenderTarget& target) const;
+        void infoObj() const;
 
         //getters
         sf::Color getBackgroundColor() const {return backgroundColor;}
