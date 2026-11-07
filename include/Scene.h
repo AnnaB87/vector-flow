@@ -4,11 +4,14 @@
 #include <SFML/Graphics.hpp>
 
 #include "Shape.h"
+class Parser;
 
 class Scene
 {
     public:
         Scene();
+
+        void setParser(Parser* parser){m_parser = parser;}
 
         void setRange(float x1, float y1, float x2, float y2);
         void setBackground(sf::Color color);
@@ -49,6 +52,7 @@ class Scene
         float x1_range, x2_range, y1_range, y2_range;
         sf::Color backgroundColor;
         int nextId; // unique ids
+        Parser* m_parser = nullptr;
 };
 
 #endif // SCENE_H

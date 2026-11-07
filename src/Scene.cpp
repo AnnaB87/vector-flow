@@ -3,6 +3,7 @@
 #include "Ellipse.h"
 #include "Line.h"
 #include "Rectangle.h"
+#include "Parser.h"
 #include <fstream>
 #include <iostream>
 
@@ -87,12 +88,17 @@ void Scene::deleteAll()
 
 void Scene::moveObj(int id, float x, float y)
 {
-    // needed shape->move
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+            s->move(x,y);
+    }
 }
 
 void Scene::moveAll(float x, float y)
 {
-    // needed shape->move
+    for(auto& s : shapes)
+        s->move(x,y);
 }
 
 void Scene::rotateObj(int id, float x, float y, float a)
@@ -156,7 +162,7 @@ void Scene::write(const std::string& file)
     outFile << "background " << std::hex << (int)backgroundColor.r << (int)backgroundColor.g << (int)backgroundColor.b << std::dec << "\n";
     for(const auto& s : shapes)
     {
-        // method toString from shpes
+        outFile << s->toString() << std::endl;
     }
 
     outFile.close();
@@ -170,7 +176,18 @@ void Scene::read(const std::string& file)
         return;
     }
 
-    // reading lines that have commands?
+    if (!m_parser) {
+        std::cerr << "Parser is not set in Scene." << std::endl;
+        return;
+    }
+
+    std::string line;
+    while (std::getline(inFile, line))
+    {
+        if (line.empty()) 
+            continue;
+        m_parser->parseCommand(line);
+    }
 
     inFile.close();    
 }
