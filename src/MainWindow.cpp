@@ -1,7 +1,7 @@
 #include "MainWindow.h"
 #include <iostream>
 
-MainWindow::MainWindow(Scene& s) : vf_x(1), vf_y(1), vf_scene(s)
+MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_parser(p)
 {
     window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
     window.setFramerateLimit(144);
@@ -116,6 +116,7 @@ void MainWindow::Draw()
         ImGuiWindowFlags_NoMove |
         ImGuiWindowFlags_NoScrollbar
     );
+
     ImGui::SetNextItemWidth(-1.0f);
 
     if (ImGui::InputText(
@@ -126,15 +127,19 @@ void MainWindow::Draw()
     {
         // The user pressed Enter.
         // Process inputText here.
-
+        vf_parser.parseCommand(inputText);
         inputText[0] = '\0';
     }
-
-    ImGui::End();
 
     //drawing scene
 
     vf_scene.draw(window);
+
+    ImGui::End();
+
+    window.display();
+
+    window.clear(sf::Color::White);
 }
 
 void MainWindow::Start()

@@ -9,7 +9,10 @@
 int main()
 {
     Scene scene;
-    MainWindow window(scene);
+
+    Parser parser(scene);
+
+    MainWindow window(scene, parser);
     window.Start();
     return 0;
 }

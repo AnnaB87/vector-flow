@@ -197,7 +197,7 @@ void Scene::save(unsigned int w, unsigned int h, const std::string& file)
 }
 
 void Scene::draw(sf::RenderTarget& target) const
-{
+{   
     for(const auto& s : shapes)
         s->draw(target);
 }

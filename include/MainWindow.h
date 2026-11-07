@@ -9,12 +9,13 @@
 #include <imgui.h>
 
 #include "Scene.h"
+#include "Parser.h"
 #include "Shape.h"
 
 class MainWindow
 {
     public:
-    MainWindow(Scene& s);
+    MainWindow(Scene& s, Parser& p);
 
     //whole program loop
     void Start();
@@ -35,6 +36,7 @@ class MainWindow
     sf::Clock clock;
 
     Scene& vf_scene;
+    Parser& vf_parser;
 };
 
 #endif //MAINWINDOW_H
