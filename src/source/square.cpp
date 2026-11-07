@@ -19,3 +19,14 @@ void Square::draw(sf::RenderTarget& target) const{
 
     target.draw(shape);
 }
+
+//funkcja move 
+void Square::move(float x, float y) {
+    position.x += x;
+    position.y += y;
+}
+
+//funkcja toString
+std::string Square::toString() const {
+    return "Square: " + Shape::toString() + ", position: (" + std::to_string(position. x) + ", " + std::to_string(position.y) + "), side: " + std::to_string(side);
+}
