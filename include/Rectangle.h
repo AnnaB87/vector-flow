@@ -1,16 +1,16 @@
-#pragma once
-#include "Shape.h"
-#include <cmath>
-#include <algorithm>
+#ifndef RECT_H
+#define RECT_H
 
-class Line : public Shape{
+#include "Shape.h"
+
+class Rectangle : public Shape{
     private:
-        sf::Vector2f start; //początek
-        sf::Vector2f end; //koniec
+        sf::Vector2f position; //pozycja
+        sf::Vector2f size; //rozmiar
 
     public:
         //konstruktor
-        Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, float outlineWidth = 1.0f);
+        Rectangle(int id, sf::Vector2f position, sf::Vector2f size, sf::Color color, float outlineWidth = 5.0f);
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
@@ -19,3 +19,6 @@ class Line : public Shape{
         //funkcja toString()
         std::string toString() const override;
 };
+
+
+#endif //RECT_H

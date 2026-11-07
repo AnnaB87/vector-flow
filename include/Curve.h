@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CURVE_H
+#define CURVE_H
 #include "Shape.h"
 #include <cmath>
 #include <vector>
@@ -13,7 +14,7 @@ class Curve : public Shape {
     
     public:
         //konstruktor
-        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth = 1.0f);
+        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth = 5.0f);
     
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;
@@ -22,3 +23,4 @@ class Curve : public Shape {
         //funkcja toString()
         std::string toString() const override;  
 };
+#endif // CURVE_H

@@ -1,0 +1,159 @@
+#include "MainWindow.h"
+#include <iostream>
+
+MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_parser(p)
+{
+    window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
+    window.setFramerateLimit(144);
+    if (!ImGui::SFML::Init(window))
+        std::cerr << "Nie udalo sie otworzyc okna";
+}
+
+void MainWindow::Draw()
+{
+    // float windowHeight = ImGui::GetWindowHeight();
+    float menuHeight=0;
+    // drawing menu
+    if (ImGui::BeginMainMenuBar())
+    {
+        if(ImGui::BeginMenu("file")) 
+        {
+            if (ImGui::MenuItem("open")) {}
+            if (ImGui::MenuItem("save")) {}
+            if (ImGui::MenuItem("save as")) {}
+            if (ImGui::MenuItem("new")) {}
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Info"))
+        {
+            if (ImGui::MenuItem("about")) {}
+            ImGui::EndMenu();
+        }
+        menuHeight = ImGui::GetWindowHeight(); 
+        ImGui::EndMainMenuBar();
+    }
+
+    //tools on the right
+    const float panelWidth = 250.0f;
+        const auto size = window.getSize();
+
+        ImGui::SetNextWindowPos(
+            ImVec2(
+                static_cast<float>(size.x) - panelWidth,
+                menuHeight
+            )
+        );
+
+        ImGui::SetNextWindowSize(
+            ImVec2(panelWidth, static_cast<float>(size.y))
+        );
+
+        ImGui::Begin(
+            "Tools",
+            nullptr,
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoResize
+        );
+
+        float contentHeight = ImGui::GetWindowHeight()
+            - ImGui::GetStyle().WindowPadding.y * 2
+            - ImGui::GetFrameHeightWithSpacing();
+
+        float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
+
+        ImGui::SetCursorPosY(contentHeight - toolsHeight);
+
+        ImGui::Separator();
+        ImGui::Text("Tools list");
+        ImGui::Separator();
+
+        ImGui::Text("range");
+        ImGui::Text("background");
+        ImGui::Text("line");
+        ImGui::Text("rectangle");
+        ImGui::Text("circle");
+        ImGui::Text("ellipse");
+        ImGui::Text("arc");
+
+        ImGui::Separator();
+
+        ImGui::Text("fill");
+        ImGui::Text("delete");
+        ImGui::Text("move");
+        ImGui::Text("rotate");
+        ImGui::Text("show");
+        ImGui::Text("clear");
+
+        ImGui::Separator();
+
+        ImGui::Text("write");
+        ImGui::Text("read");
+        ImGui::Text("save");
+
+        ImGui::Separator();
+
+        ImGui::End();
+
+    const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
+    const float barHeight = 60.0f;
+
+    ImGui::SetNextWindowPos(
+        ImVec2(0, displaySize.y - barHeight)
+    );
+    ImGui::SetNextWindowSize(
+        ImVec2(displaySize.x - panelWidth, barHeight)
+    );
+
+    ImGui::Begin(
+        "Input Bar",
+        nullptr,
+        ImGuiWindowFlags_NoTitleBar |
+        ImGuiWindowFlags_NoResize |
+        ImGuiWindowFlags_NoMove |
+        ImGuiWindowFlags_NoScrollbar
+    );
+
+    ImGui::SetNextItemWidth(-1.0f);
+
+    static char inputText[256] = "";
+    if (ImGui::InputText(
+            "##Input",
+            inputText,
+            sizeof(inputText),
+            ImGuiInputTextFlags_EnterReturnsTrue))
+    {
+        // Użytkownik zatwierdził komendę Enterem
+        vf_parser.parseCommand(inputText);
+        inputText[0] = '\0';
+    }
+
+    // USUNIĘTO stąd vf_scene.draw(window), window.display() oraz window.clear()!
+    window.display();
+    window.clear(vf_scene.getBackgroundColor());
+    ImGui::End();
+}
+
+void MainWindow::Start()
+{
+    while (window.isOpen())
+    {
+        while (const std::optional event = window.pollEvent())
+        {
+            ImGui::SFML::ProcessEvent(window, *event);
+
+            if (event->is<sf::Event::Closed>())
+            {
+                window.close();
+            }
+        }
+        ImGui::SFML::Update(window, clock.restart());
+
+      //  window.clear(sf::Color::Black);
+        vf_scene.draw(window);
+        Draw(); 
+
+        ImGui::SFML::Render(window);
+    }
+
+    ImGui::SFML::Shutdown();
+}
