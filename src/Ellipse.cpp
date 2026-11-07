@@ -26,3 +26,14 @@ void Ellipse::draw(sf::RenderTarget& target) const{
 
     target.draw(shape);
 }
+
+//funkcja move
+void Ellipse::move(float x, float y) {
+    center.x += x;
+    center.y += y;
+}
+
+//funkcja toString
+std::string Ellipse::toString() const {
+    return "Ellipse: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " + std::to_string(radiusY);
+}

@@ -30,3 +30,14 @@ void Curve::draw(sf::RenderTarget& target) const{
 
     target.draw(vertices.data(), vertices.size(), sf::PrimitiveType::LineStrip);
 }
+
+//metoda move
+void Curve::move(float x, float y) {
+    center.x += x;
+    center.y += y;
+}
+
+//metoda toString
+std::string Curve::toString() const {
+    return "Curve: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " + std::to_string(endAngle);
+}

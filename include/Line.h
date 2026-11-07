@@ -16,6 +16,9 @@ class Line : public Shape{
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
+        //funkcja move()
+        void move(float x, float y) override;
+        //funkcja toString()
+        std::string toString() const override;
 };
-
 #endif //LINE_H

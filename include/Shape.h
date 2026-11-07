@@ -22,6 +22,11 @@ class Shape {
 
         //wirtualna funkcja draw()
         virtual void draw(sf::RenderTarget& target) const = 0;
+        //wirtualna metoda move()
+        virtual void move(float x, float y) = 0;
+        //wirtualna metoda toString()
+        virtual std::string toString() const;
+
 
         //gettery
         int getId() const;
