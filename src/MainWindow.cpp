@@ -11,7 +11,7 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_
 
 void MainWindow::Draw()
 {
-    float windowHeight = ImGui::GetWindowHeight();
+    // float windowHeight = ImGui::GetWindowHeight();
     float menuHeight=0;
     // drawing menu
     if (ImGui::BeginMainMenuBar())
@@ -94,18 +94,14 @@ void MainWindow::Draw()
 
         ImGui::End();
 
-        static char inputText[256] = "";
-
     const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
     const float barHeight = 60.0f;
 
-    // command line
     ImGui::SetNextWindowPos(
         ImVec2(0, displaySize.y - barHeight)
     );
-
     ImGui::SetNextWindowSize(
-        ImVec2(displaySize.x- panelWidth, barHeight)
+        ImVec2(displaySize.x - panelWidth, barHeight)
     );
 
     ImGui::Begin(
@@ -119,27 +115,20 @@ void MainWindow::Draw()
 
     ImGui::SetNextItemWidth(-1.0f);
 
+    static char inputText[256] = "";
     if (ImGui::InputText(
             "##Input",
             inputText,
             sizeof(inputText),
             ImGuiInputTextFlags_EnterReturnsTrue))
     {
-        // The user pressed Enter.
-        // Process inputText here.
+        // Użytkownik zatwierdził komendę Enterem
         vf_parser.parseCommand(inputText);
         inputText[0] = '\0';
     }
 
-    //drawing scene
-
-    vf_scene.draw(window);
-
+    // USUNIĘTO stąd vf_scene.draw(window), window.display() oraz window.clear()!
     ImGui::End();
-
-    window.display();
-
-    window.clear(sf::Color::White);
 }
 
 void MainWindow::Start()
@@ -157,9 +146,9 @@ void MainWindow::Start()
         }
         ImGui::SFML::Update(window, clock.restart());
 
-        Draw();
-
-        window.clear();
+        window.clear(sf::Color::Black);
+        vf_scene.draw(window);
+        Draw(); 
         ImGui::SFML::Render(window);
         window.display();
     }
