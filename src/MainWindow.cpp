@@ -128,6 +128,8 @@ void MainWindow::Draw()
     }
 
     // USUNIĘTO stąd vf_scene.draw(window), window.display() oraz window.clear()!
+    window.display();
+    window.clear(vf_scene.getBackgroundColor());
     ImGui::End();
 }
 
@@ -146,14 +148,10 @@ void MainWindow::Start()
         }
         ImGui::SFML::Update(window, clock.restart());
 
-<<<<<<< HEAD
-        window.clear(sf::Color::Black);
+      //  window.clear(sf::Color::Black);
         vf_scene.draw(window);
         Draw(); 
-=======
-        Draw();
 
->>>>>>> 1d4446f (changed base line width)
         ImGui::SFML::Render(window);
     }
 
