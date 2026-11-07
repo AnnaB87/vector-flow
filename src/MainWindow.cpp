@@ -1,7 +1,7 @@
 #include "MainWindow.h"
 #include <iostream>
 
-MainWindow::MainWindow() : vf_x(1), vf_y(1)
+MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_parser(p)
 {
     window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
     window.setFramerateLimit(144);
@@ -9,8 +9,9 @@ MainWindow::MainWindow() : vf_x(1), vf_y(1)
         std::cerr << "Nie udalo sie otworzyc okna";
 }
 
-void MainWindow::Draw() const
+void MainWindow::Draw()
 {
+    // float windowHeight = ImGui::GetWindowHeight();
     float menuHeight=0;
     // drawing menu
     if (ImGui::BeginMainMenuBar())
@@ -38,7 +39,7 @@ void MainWindow::Draw() const
 
         ImGui::SetNextWindowPos(
             ImVec2(
-                0.0f,
+                static_cast<float>(size.x) - panelWidth,
                 menuHeight
             )
         );
@@ -54,28 +55,53 @@ void MainWindow::Draw() const
             ImGuiWindowFlags_NoResize
         );
 
-        ImGui::Text("Editor Tools");
+        float contentHeight = ImGui::GetWindowHeight()
+            - ImGui::GetStyle().WindowPadding.y * 2
+            - ImGui::GetFrameHeightWithSpacing();
+
+        float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
+
+        ImGui::SetCursorPosY(contentHeight - toolsHeight);
+
+        ImGui::Separator();
+        ImGui::Text("Tools list");
         ImGui::Separator();
 
-        if (ImGui::Button("Select"))
-        {
-            // Select tool logic
-        }
+        ImGui::Text("range");
+        ImGui::Text("background");
+        ImGui::Text("line");
+        ImGui::Text("rectangle");
+        ImGui::Text("circle");
+        ImGui::Text("ellipse");
+        ImGui::Text("arc");
+
+        ImGui::Separator();
+
+        ImGui::Text("fill");
+        ImGui::Text("delete");
+        ImGui::Text("move");
+        ImGui::Text("rotate");
+        ImGui::Text("show");
+        ImGui::Text("clear");
+
+        ImGui::Separator();
+
+        ImGui::Text("write");
+        ImGui::Text("read");
+        ImGui::Text("save");
+
+        ImGui::Separator();
 
         ImGui::End();
-
-        static char inputText[256] = "";
 
     const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
     const float barHeight = 60.0f;
 
-    // command line
     ImGui::SetNextWindowPos(
-        ImVec2(panelWidth, displaySize.y - barHeight)
+        ImVec2(0, displaySize.y - barHeight)
     );
-
     ImGui::SetNextWindowSize(
-        ImVec2(displaySize.x- panelWidth, barHeight)
+        ImVec2(displaySize.x - panelWidth, barHeight)
     );
 
     ImGui::Begin(
@@ -86,20 +112,24 @@ void MainWindow::Draw() const
         ImGuiWindowFlags_NoMove |
         ImGuiWindowFlags_NoScrollbar
     );
+
     ImGui::SetNextItemWidth(-1.0f);
 
+    static char inputText[256] = "";
     if (ImGui::InputText(
             "##Input",
             inputText,
             sizeof(inputText),
             ImGuiInputTextFlags_EnterReturnsTrue))
     {
-        // The user pressed Enter.
-        // Process inputText here.
-
+        // Użytkownik zatwierdził komendę Enterem
+        vf_parser.parseCommand(inputText);
         inputText[0] = '\0';
     }
 
+    // USUNIĘTO stąd vf_scene.draw(window), window.display() oraz window.clear()!
+    window.display();
+    window.clear(vf_scene.getBackgroundColor());
     ImGui::End();
 }
 
@@ -118,11 +148,11 @@ void MainWindow::Start()
         }
         ImGui::SFML::Update(window, clock.restart());
 
-        Draw();
+      //  window.clear(sf::Color::Black);
+        vf_scene.draw(window);
+        Draw(); 
 
-        window.clear();
         ImGui::SFML::Render(window);
-        window.display();
     }
 
     ImGui::SFML::Shutdown();

@@ -14,7 +14,7 @@ class Curve : public Shape {
     
     public:
         //konstruktor
-        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth = 1.0f);
+        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth = 5.0f);
     
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;    

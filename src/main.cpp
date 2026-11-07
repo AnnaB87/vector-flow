@@ -8,8 +8,11 @@
 
 int main()
 {
-    MainWindow window;
+    Scene scene;
 
+    Parser parser(scene);
+
+    MainWindow window(scene, parser);
     window.Start();
     return 0;
 }

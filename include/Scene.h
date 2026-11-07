@@ -41,6 +41,9 @@ class Scene
 
         void draw(sf::RenderTarget& target) const;
 
+        //getters
+        sf::Color getBackgroundColor() const {return backgroundColor;}
+
     private:
         std::vector<std::unique_ptr<Shape>> shapes;
         float x1_range, x2_range, y1_range, y2_range;
