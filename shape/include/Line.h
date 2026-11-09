@@ -5,6 +5,7 @@
 #include <cmath>
 #include <algorithm>
 
+//line class implementing Shape interface
 class Line : public Shape{
     private:
         sf::Vector2f start; //początek

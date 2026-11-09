@@ -3,6 +3,7 @@
 
 #include "Shape.h"
 
+//class rectangle implementing Shape interface
 class Rectangle : public Shape{
     private:
         sf::Vector2f position; //pozycja

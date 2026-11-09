@@ -5,6 +5,8 @@
 
 #include "Shape.h"
 
+//class containg list of drawn object 
+//editing, creating and drawing shapes
 class Scene
 {
     public:
@@ -39,15 +41,18 @@ class Scene
         void read(const std::string& file);
         void save(unsigned int w, unsigned int h, const std::string& file);
 
+        //drawing and writing info about objects
         void draw(sf::RenderTarget& target) const;
+        // write inside GUI information about all objects
+        void infoObj() const;
 
         //getters
         sf::Color getBackgroundColor() const {return backgroundColor;}
 
     private:
-        std::vector<std::unique_ptr<Shape>> shapes;
+        std::vector<std::unique_ptr<Shape>> shapes; // list of all shapes
         float x1_range, x2_range, y1_range, y2_range;
-        sf::Color backgroundColor;
+        sf::Color backgroundColor; 
         int nextId; // unique ids
 };
 

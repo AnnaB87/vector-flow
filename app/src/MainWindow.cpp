@@ -55,12 +55,16 @@ void MainWindow::Draw()
             ImGuiWindowFlags_NoResize
         );
 
+        // printing info about objects
+        vf_scene.infoObj();
+
         float contentHeight = ImGui::GetWindowHeight()
             - ImGui::GetStyle().WindowPadding.y * 2
             - ImGui::GetFrameHeightWithSpacing();
 
         float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
 
+        //moving curosor so tolls list is on down part 
         ImGui::SetCursorPosY(contentHeight - toolsHeight);
 
         ImGui::Separator();
@@ -116,18 +120,19 @@ void MainWindow::Draw()
     ImGui::SetNextItemWidth(-1.0f);
 
     static char inputText[256] = "";
+
+    // if user clicks enter
     if (ImGui::InputText(
             "##Input",
             inputText,
             sizeof(inputText),
             ImGuiInputTextFlags_EnterReturnsTrue))
     {
-        // Użytkownik zatwierdził komendę Enterem
-        vf_parser.parseCommand(inputText);
-        inputText[0] = '\0';
+        vf_parser.parseCommand(inputText); //Sends to parser given command
+        inputText[0] = '\0'; // change input to empty
     }
 
-    // USUNIĘTO stąd vf_scene.draw(window), window.display() oraz window.clear()!
+    //displaying created gui
     window.display();
     window.clear(vf_scene.getBackgroundColor());
     ImGui::End();
@@ -135,6 +140,7 @@ void MainWindow::Draw()
 
 void MainWindow::Start()
 {
+    // loop in which program works
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
@@ -148,9 +154,8 @@ void MainWindow::Start()
         }
         ImGui::SFML::Update(window, clock.restart());
 
-      //  window.clear(sf::Color::Black);
-        vf_scene.draw(window);
-        Draw(); 
+        vf_scene.draw(window); //drawing picture saved on scene
+        Draw(); // drawing app GUI
 
         ImGui::SFML::Render(window);
     }

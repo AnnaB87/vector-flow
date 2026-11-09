@@ -5,7 +5,8 @@
 #include <iostream>
 #include <string>
 
-
+//interface for classes of other shapes
+//conatains basic informations about shapes
 class Shape {
     protected:
         int id; //id
@@ -28,13 +29,13 @@ class Shape {
         virtual std::string toString() const;
 
 
-        //gettery
+        //getters
         int getId() const;
         sf::Color getColor() const;
         float getAngle() const;
         float getOutlineWidth() const;
 
-        //settery
+        //setters
         void setColor(sf::Color color);
         void setAngle(float angle);
         void setOutlineWidth(float width);
