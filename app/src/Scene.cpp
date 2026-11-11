@@ -16,8 +16,6 @@ void Scene::setRange(float x1, float y1, float x2, float y2)
     float change_x = (x1-x2)/(x1_range-x2_range); 
     float change_y = (y1-y2)/(y1_range-y2_range); 
 
-    std::cout << change_x << " " << change_y << '\n';
-
     x1_range = x1;
     y1_range = y1;
     x2_range = x2;
