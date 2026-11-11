@@ -13,7 +13,8 @@ class Line : public Shape{
 
     public:
         //konstruktor
-        Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, float outlineWidth = 5.0f);
+        Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, 
+            float outlineWidth = 5.0f);
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;

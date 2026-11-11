@@ -12,6 +12,7 @@ class Scene
     public:
         Scene();
 
+        // setters
         void setRange(float x1, float y1, float x2, float y2);
         void setBackground(sf::Color color);
 
@@ -22,7 +23,7 @@ class Scene
         void addEllipse(float x, float y, float rx, float ry, sf::Color color);
         void addArc(float x, float y, float rx, float ry, float b, float e, sf::Color color);
 
-        // changing shapes
+        // editing shapes
         void fillObj(int id, sf::Color color);
         void fillAll(sf::Color color);
         void deleteObj(int id);
@@ -31,15 +32,18 @@ class Scene
         void moveAll(float x, float y);
         void rotateObj(int id, float x, float y, float a);
         void rotateAll(float x, float y, float a);
+
+        // showing objects, lacks time 
         void showObj(int id);
         void showAll();
 
         void clear();
 
         // files
-        void write(const std::string& file);
-        void read(const std::string& file);
-        void save(unsigned int w, unsigned int h, const std::string& file);
+        void write(const std::string& file); // not finished
+        void read(const std::string& file);  // reads commends
+        //to fix, doesn't work ):
+        void save(unsigned int w, unsigned int h, const std::string& file); 
 
         //drawing and writing info about objects
         void draw(sf::RenderTarget& target) const;

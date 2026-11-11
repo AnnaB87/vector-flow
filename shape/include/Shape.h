@@ -17,7 +17,7 @@ class Shape {
     
     public: 
         //konstruktor
-        Shape(int id, sf::Color color, float outlineWidth = 1.0f);
+        Shape(int id, sf::Color color, float outlineWidth = 5.0f);
         //destruktor 
         virtual ~Shape() = default;
 

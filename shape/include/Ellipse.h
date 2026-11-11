@@ -13,7 +13,8 @@ class Ellipse : public Shape{
 
     public:
         //konstruktor
-        Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth = 5.0f);
+        Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, 
+            float outlineWidth = 5.0f);
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
