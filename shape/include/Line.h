@@ -4,6 +4,7 @@
 #include "Shape.h"
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 //line class implementing Shape interface
 class Line : public Shape{
@@ -22,5 +23,7 @@ class Line : public Shape{
         void move(float x, float y) override;
         //funkcja toString()
         std::string toString() const override;
+
+        void resize(float, float) override;
 };
 #endif //LINE_H

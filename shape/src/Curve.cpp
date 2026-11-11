@@ -47,3 +47,9 @@ std::string Curve::toString() const {
     + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " 
     + std::to_string(endAngle);
 }
+
+void Curve::resize(float change_x, float change_y) 
+{
+    radiusX *= change_x;
+    radiusY *= change_y;
+}

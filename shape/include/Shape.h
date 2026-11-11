@@ -28,6 +28,8 @@ class Shape {
         //wirtualna metoda toString()
         virtual std::string toString() const;
 
+        virtual void resize(float, float) = 0;
+
 
         //getters
         int getId() const;

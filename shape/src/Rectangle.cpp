@@ -34,3 +34,10 @@ std::string Rectangle::toString() const {
     + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 
     + std::to_string(size.y) + ")";
 }
+
+
+void Rectangle::resize(float change_x, float change_y) 
+{
+    size.x *= change_x;
+    size.y *= change_y;
+}

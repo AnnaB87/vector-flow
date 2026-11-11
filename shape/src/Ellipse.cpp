@@ -40,3 +40,9 @@ std::string Ellipse::toString() const {
     + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
     + std::to_string(radiusY);
 }
+
+void Ellipse::resize(float change_x, float change_y) 
+{
+    radiusX *= change_x;
+    radiusY *= change_y;
+}

@@ -1,4 +1,5 @@
 #include "Line.h"
+#include <iostream>
 
 //konstruktor
 Line::Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, 
@@ -40,4 +41,19 @@ std::string Line::toString() const {
     return "Line: " + Shape::toString() + ", start: (" + std::to_string(start.x) 
     + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " 
     + std::to_string(end.y) + ")";
+}
+
+void Line::resize(float change_x, float change_y) 
+{
+    std::cout << end.x << " " << end.y << '\n';
+    
+    double x_len = start.x - end.x;
+    x_len *= change_x;
+    end.x += x_len;
+
+    double y_len = start.y - end.y;
+    y_len *= change_y;
+    end.y += y_len;
+
+    std::cout << end.x << " " << end.y << '\n';
 }
