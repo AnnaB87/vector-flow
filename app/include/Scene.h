@@ -58,6 +58,12 @@ class Scene
         sf::Color backgroundColor; 
         int nextId; // unique ids
         Parser* m_parser = nullptr;
+
+        // for method show()
+        int highlightedId = -1;
+        sf::Clock showClock;
+        bool isShowingSingle = false;
+        bool showAllFlag = false;
 };
 
 #endif // SCENE_H
