@@ -22,5 +22,6 @@ class Curve : public Shape {
         void move(float x, float y) override;
         //funkcja toString()
         std::string toString() const override;  
+        std::string toCommand() const override;
 };
 #endif // CURVE_H

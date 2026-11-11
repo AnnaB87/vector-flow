@@ -5,7 +5,7 @@
 #include <map>
 #include <functional>
 #include <SFML/Graphics.hpp>
-#include "Scene.h"
+class Scene;
 
 class Parser
 {

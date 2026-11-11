@@ -38,3 +38,19 @@ void Line::move(float x, float y) {
 std::string Line::toString() const {
     return "Line: " + Shape::toString() + ", start: (" + std::to_string(start.x) + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " + std::to_string(end.y) + ")";
 }
+
+std::string Line::toCommand() const
+{
+    float x1 = start.x;
+    float y1 = start.y;
+    float x2 = end.x;
+    float y2 = end.y;
+
+    std::stringstream ss;
+    ss << std::hex << std::setfill('0') 
+       << std::setw(2) << (int)color.r 
+       << std::setw(2) << (int)color.g 
+       << std::setw(2) << (int)color.b;
+
+    return "line " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str(); 
+}

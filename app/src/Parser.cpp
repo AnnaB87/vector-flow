@@ -1,4 +1,5 @@
 #include "Parser.h"
+#include "Scene.h"
 #include <iostream>
 #include <sstream> // used for tokenizing
 

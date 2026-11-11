@@ -31,20 +31,20 @@ FetchContent_Declare(ImGui-SFML
     SYSTEM)
 FetchContent_MakeAvailable(ImGui-SFML)
 
+file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS 
+    "app/src/*.cpp"
+    "app/include/*.h"
+)
+
+file(GLOB_RECURSE SHAPE_SOURCES CONFIGURE_DEPENDS 
+    "shape/src/*.cpp"
+    "shape/include/*.h"
+)
 
 add_executable(vector-flow
     main.cpp
-    app/src/MainWindow.cpp
-    app/src/Scene.cpp
-    app/src/Parser.cpp
-
-    shape/src/shape.cpp
-    shape/src/Ellipse.cpp
-    shape/src/Rectangle.cpp
-    shape/src/Line.cpp
-    shape/src/Curve.cpp
-    # Add your other application .cpp files here
-    # Add your shape .cpp files here
+    ${APP_SOURCES}
+    ${SHAPE_SOURCES}
 )
 
 target_include_directories(vector-flow PRIVATE

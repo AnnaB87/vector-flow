@@ -3,12 +3,13 @@
 #include "Ellipse.h"
 #include "Line.h"
 #include "Rectangle.h"
+#include "Parser.h"
 #include <fstream>
 #include <imgui.h>
 #include <iostream>
 
 Scene::Scene() 
-    : x1_range(0), x2_range(1), y1_range(0), y2_range(0), 
+    : x1_range(0), x2_range(1), y1_range(0), y2_range(1), 
       backgroundColor(sf::Color::Black), nextId(1) {}
 
 void Scene::setRange(float x1, float y1, float x2, float y2)
@@ -88,12 +89,17 @@ void Scene::deleteAll()
 
 void Scene::moveObj(int id, float x, float y)
 {
-    // needed shape->move
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+            s->move(x,y);
+    }
 }
 
 void Scene::moveAll(float x, float y)
 {
-    // needed shape->move
+    for(auto& s : shapes)
+        s->move(x,y);
 }
 
 void Scene::rotateObj(int id, float x, float y, float a)
@@ -114,27 +120,19 @@ void Scene::rotateAll(float x, float y, float a)
         s->setAngle(s->getAngle() + a);    
 }
 
-// not sure about showing
-// it should be for some time only
-// don't know if making outline thicker is good for this
 void Scene::showObj(int id)
 {
-    for (auto& s : shapes)
-    {
-        if (s->getId() == id)
-        {
-            s->setOutlineWidth(s->getOutlineWidth() + 3.0f);
-            break;
-        }
-    }
+    highlightedId = id;
+    isShowingSingle = true;
+    showAllFlag = false;
+    showClock.restart();
 }
 
 void Scene::showAll()
 {
-    for (auto& s : shapes)
-    {
-        s->setOutlineWidth(s->getOutlineWidth() + 3.0f);
-    }
+    showAllFlag = true;
+    isShowingSingle = false;
+    showClock.restart();
 }
 
 void Scene::clear()
@@ -154,10 +152,16 @@ void Scene::write(const std::string& file)
     }
 
     outFile << "range " << x1_range << " " << y1_range << " " << x2_range << " " << y2_range << "\n";
-    outFile << "background " << std::hex << (int)backgroundColor.r << (int)backgroundColor.g << (int)backgroundColor.b << std::dec << "\n";
+    std::stringstream ssBg;
+    ssBg << std::hex << std::setfill('0') 
+         << std::setw(2) << (int)backgroundColor.r 
+         << std::setw(2) << (int)backgroundColor.g 
+         << std::setw(2) << (int)backgroundColor.b;
+    outFile << "background " << ssBg.str() << "\n";
+
     for(const auto& s : shapes)
     {
-        // method toString from shpes
+        outFile << s->toCommand() << std::endl;
     }
 
     outFile.close();
@@ -171,7 +175,21 @@ void Scene::read(const std::string& file)
         return;
     }
 
-    // reading lines that have commands?
+    if (!m_parser) {
+        std::cerr << "Parser is not set in Scene." << std::endl;
+        return;
+    }
+
+    m_parser->parseCommand("clear");
+    nextId = 1;
+
+    std::string line;
+    while (std::getline(inFile, line))
+    {
+        if (line.empty()) 
+            continue;
+        m_parser->parseCommand(line);
+    }
 
     inFile.close();    
 }
@@ -198,11 +216,29 @@ void Scene::save(unsigned int w, unsigned int h, const std::string& file)
 }
 
 void Scene::draw(sf::RenderTarget& target) const
-{   
-    for(const auto& s : shapes)
-        s->draw(target);
-}
+{
+    // checking if time passed 0.5s
+    bool currentlyShowing = false;
+    if ((isShowingSingle || showAllFlag) && showClock.getElapsedTime().asSeconds() <= 0.5f)
+        currentlyShowing = true;
 
+    for(const auto& s : shapes)
+    {
+        bool shouldHighlight = currentlyShowing && (showAllFlag || s->getId() == highlightedId);
+
+        if (shouldHighlight) 
+        {
+            float originalWidth = s->getOutlineWidth();
+            s->setOutlineWidth(originalWidth + 3.0f);
+            s->draw(target); // drawing with highligth
+            s->setOutlineWidth(originalWidth);
+        } 
+        else 
+        {
+            s->draw(target); // normal drawing
+        }
+    }
+}
 void Scene::infoObj() const
 {
     for(const auto& s : shapes)

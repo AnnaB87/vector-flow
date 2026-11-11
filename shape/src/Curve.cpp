@@ -41,3 +41,17 @@ void Curve::move(float x, float y) {
 std::string Curve::toString() const {
     return "Curve: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " + std::to_string(endAngle);
 }
+
+std::string Curve::toCommand() const
+{
+    float x = center.x;
+    float y = center.y;
+
+    std::stringstream ss;
+    ss << std::hex << std::setfill('0') 
+       << std::setw(2) << (int)color.r 
+       << std::setw(2) << (int)color.g 
+       << std::setw(2) << (int)color.b;
+
+    return "arc " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " + std::to_string(startAngle) + " " + std::to_string(endAngle) + " " + ss.str(); 
+}
