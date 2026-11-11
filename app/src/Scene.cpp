@@ -152,10 +152,16 @@ void Scene::write(const std::string& file)
     }
 
     outFile << "range " << x1_range << " " << y1_range << " " << x2_range << " " << y2_range << "\n";
-    outFile << "background " << std::hex << (int)backgroundColor.r << (int)backgroundColor.g << (int)backgroundColor.b << std::dec << "\n";
+    std::stringstream ssBg;
+    ssBg << std::hex << std::setfill('0') 
+         << std::setw(2) << (int)backgroundColor.r 
+         << std::setw(2) << (int)backgroundColor.g 
+         << std::setw(2) << (int)backgroundColor.b;
+    outFile << "background " << ssBg.str() << "\n";
+
     for(const auto& s : shapes)
     {
-        outFile << s->toString() << std::endl;
+        outFile << s->toCommand() << std::endl;
     }
 
     outFile.close();
@@ -173,6 +179,9 @@ void Scene::read(const std::string& file)
         std::cerr << "Parser is not set in Scene." << std::endl;
         return;
     }
+
+    m_parser->parseCommand("clear");
+    nextId = 1;
 
     std::string line;
     while (std::getline(inFile, line))
