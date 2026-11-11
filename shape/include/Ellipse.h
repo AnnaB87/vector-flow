@@ -4,6 +4,7 @@
 #include "Shape.h"
 #include <cmath>
 
+//Ellipse class implementing Shape
 class Ellipse : public Shape{
     private:
         sf::Vector2f center; //środek elipsy

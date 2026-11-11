@@ -5,6 +5,7 @@
 #include "Rectangle.h"
 #include "Parser.h"
 #include <fstream>
+#include <imgui.h>
 #include <iostream>
 
 Scene::Scene() 
@@ -217,4 +218,10 @@ void Scene::draw(sf::RenderTarget& target) const
 {   
     for(const auto& s : shapes)
         s->draw(target);
+}
+
+void Scene::infoObj() const
+{
+    for(const auto& s : shapes)
+        ImGui::Text((s->toString()).data());
 }
