@@ -38,6 +38,14 @@ class Parser
         void handleRead(const std::vector<std::string>& args);
         void handleSave(const std::vector<std::string>& args);
 
+        // extended commanda
+        void handleResize(const std::vector<std::string>& args);
+        void handleZoom(const std::vector<std::string>& args);
+        void handleUnzoom(const std::vector<std::string>& args);
+        void handleColor(const std::vector<std::string>& args);
+        void handleTexture(const std::vector<std::string>& args);
+        void handleOutline(const std::vector<std::string>& args);
+
         // helpers
         float parseNumber(const std::string& str);
         sf::Color parseHexColor(const std::string& str);
