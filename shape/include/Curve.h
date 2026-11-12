@@ -14,7 +14,8 @@ class Curve : public Shape {
     
     public:
         //konstruktor
-        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth = 5.0f);
+        Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, 
+            float endAngle, sf::Color color, float outlineWidth = 5.0f);
     
         //funkcja draw()
         void draw(sf::RenderTarget& target) const override;
@@ -22,6 +23,8 @@ class Curve : public Shape {
         void move(float x, float y) override;
         //funkcja toString()
         std::string toString() const override;  
+
+        void resize(float, float) override;
         std::string toCommand() const override;
 };
 #endif // CURVE_H

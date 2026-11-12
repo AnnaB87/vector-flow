@@ -1,7 +1,10 @@
 #include "Curve.h"
 
 //konstruktor
-Curve::Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, float endAngle, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), center(center), radiusX(radiusX), radiusY(radiusY), startAngle(startAngle), endAngle(endAngle) {}
+Curve::Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, 
+    float endAngle, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), 
+    center(center), radiusX(radiusX), radiusY(radiusY), startAngle(startAngle), 
+    endAngle(endAngle) {}
 
 //funkcja draw
 void Curve::draw(sf::RenderTarget& target) const{
@@ -39,7 +42,16 @@ void Curve::move(float x, float y) {
 
 //metoda toString
 std::string Curve::toString() const {
-    return "Curve: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " + std::to_string(endAngle);
+    return "Curve: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " 
+    + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
+    + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " 
+    + std::to_string(endAngle);
+}
+
+void Curve::resize(float change_x, float change_y) 
+{
+    radiusX *= change_x;
+    radiusY *= change_y;
 }
 
 std::string Curve::toCommand() const

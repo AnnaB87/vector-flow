@@ -1,7 +1,9 @@
 #include "Rectangle.h"
 
 //konstruktor
-Rectangle::Rectangle(int id, sf::Vector2f position, sf::Vector2f size, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), position(position), size(size){}
+Rectangle::Rectangle(int id, sf::Vector2f position, sf::Vector2f size, 
+    sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth),
+    position(position), size(size){}
 
 //funkcja draw
 void Rectangle::draw(sf::RenderTarget& target) const{
@@ -14,6 +16,13 @@ void Rectangle::draw(sf::RenderTarget& target) const{
     shape.setRotation(sf::degrees(angle));
 
     shape.setFillColor(fillColor);
+    
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     shape.setOutlineColor(color);
     shape.setOutlineThickness(outlineWidth);
 
@@ -28,7 +37,15 @@ void Rectangle::move(float x, float y){
 
 //funkcja toString()
 std::string Rectangle::toString() const {
-    return "Rectangle: " + Shape::toString() + ", position: (" + std::to_string(position.x) + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " + std::to_string(size.y) + ")";
+    return "Rectangle: " + Shape::toString() + ", position: (" + std::to_string(position.x) 
+    + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 
+    + std::to_string(size.y) + ")";
+}
+
+void Rectangle::resize(float change_x, float change_y) 
+{
+    size.x *= change_x;
+    size.y *= change_y;
 }
 
 std::string Rectangle::toCommand() const

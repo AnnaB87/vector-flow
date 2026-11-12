@@ -1,8 +1,9 @@
 #include "Ellipse.h"
 
 //konstruktor
-Ellipse::Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, float outlineWidth) 
-: Shape(id, color, outlineWidth), center(center), radiusX(radiusX), radiusY(radiusY) {}
+Ellipse::Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, 
+    float outlineWidth)  : Shape(id, color, outlineWidth), center(center), 
+    radiusX(radiusX), radiusY(radiusY) {}
 
 //funckja draw
 void Ellipse::draw(sf::RenderTarget& target) const{
@@ -24,6 +25,12 @@ void Ellipse::draw(sf::RenderTarget& target) const{
     shape.setOutlineColor(color);
     shape.setOutlineThickness(outlineWidth);
 
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     target.draw(shape);
 }
 
@@ -35,7 +42,15 @@ void Ellipse::move(float x, float y) {
 
 //funkcja toString
 std::string Ellipse::toString() const {
-    return "Ellipse: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " + std::to_string(radiusY);
+    return "Ellipse: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " 
+    + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
+    + std::to_string(radiusY);
+}
+
+void Ellipse::resize(float change_x, float change_y) 
+{
+    radiusX *= change_x;
+    radiusY *= change_y;
 }
 
 std::string Ellipse::toCommand() const
