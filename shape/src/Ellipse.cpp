@@ -43,11 +43,26 @@ std::string Ellipse::toCommand() const
     float x = center.x;
     float y = center.y;
 
-    std::stringstream ss;
+    std::stringstream ss, sf;
     ss << std::hex << std::setfill('0') 
        << std::setw(2) << (int)color.r 
        << std::setw(2) << (int)color.g 
        << std::setw(2) << (int)color.b;
-
-    return "ellipse " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " + ss.str(); 
+    sf << std::hex << std::setfill('0')
+       << std::setw(2) << (int)fillColor.r 
+       << std::setw(2) << (int)fillColor.g 
+       << std::setw(2) << (int)fillColor.b; 
+    
+    if(radiusX == radiusY)
+    {
+        return "circle " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + ss.str()
+            + "\n"
+            + "fill " + std::to_string(id) + " " + sf.str(); 
+    }
+    else
+    {
+        return "ellipse " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " + ss.str()
+            + "\n"
+            + "fill " + std::to_string(id) + " " + sf.str();
+    }
 }
