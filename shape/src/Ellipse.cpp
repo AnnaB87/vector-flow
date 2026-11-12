@@ -25,6 +25,12 @@ void Ellipse::draw(sf::RenderTarget& target) const{
     shape.setOutlineColor(color);
     shape.setOutlineThickness(outlineWidth);
 
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     target.draw(shape);
 }
 

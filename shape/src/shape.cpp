@@ -45,3 +45,8 @@ void Shape::setOutlineWidth(float width) {
 void Shape::setFillColor(sf::Color newColor){
     fillColor = newColor;
 }
+
+void Shape::setFillTexture(sf::Texture& newTexture)
+{
+    fillTexture = newTexture;
+}

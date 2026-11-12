@@ -24,6 +24,12 @@ void Line::draw(sf::RenderTarget& target) const{
     shape.setRotation(sf::degrees(lineAngle + angle));
     shape.setFillColor(color);
 
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     target.draw(shape);
 }
 

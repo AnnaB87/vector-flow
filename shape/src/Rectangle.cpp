@@ -16,6 +16,13 @@ void Rectangle::draw(sf::RenderTarget& target) const{
     shape.setRotation(sf::degrees(angle));
 
     shape.setFillColor(fillColor);
+    
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     shape.setOutlineColor(color);
     shape.setOutlineThickness(outlineWidth);
 

@@ -11,6 +11,7 @@ class Shape {
     protected:
         int id; //id
         sf::Color color; //kolor
+        sf::Texture fillTexture;
         float angle; //kąt
         float outlineWidth; //obramowanie
         sf::Color fillColor; //wypełnienie koloru
@@ -28,9 +29,6 @@ class Shape {
         //wirtualna metoda toString()
         virtual std::string toString() const;
 
-        virtual void resize(float, float) = 0;
-
-
         //getters
         int getId() const;
         sf::Color getColor() const;
@@ -42,6 +40,8 @@ class Shape {
         void setAngle(float angle);
         void setOutlineWidth(float width);
         void setFillColor(sf::Color color);
+        void setFillTexture(sf::Texture& texture);
+        virtual void resize(float, float) = 0;
 };
 
 #endif

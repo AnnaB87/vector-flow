@@ -4,7 +4,6 @@
 #include "Shape.h"
 #include <cmath>
 #include <algorithm>
-#include <iostream>
 
 //line class implementing Shape interface
 class Line : public Shape{
