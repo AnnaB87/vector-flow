@@ -248,5 +248,10 @@ void Scene::draw(sf::RenderTarget& target) const
 void Scene::infoObj() const
 {
     for(const auto& s : shapes)
-        ImGui::Text((s->toString()).data());
+    {
+        if (ImGui::Button(s->toString().c_str())) {
+        // onButtonClick();
+        }
+    }
+       // ImGui::Text((s->toString()).data());
 }

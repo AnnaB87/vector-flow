@@ -42,7 +42,7 @@ void Curve::move(float x, float y) {
 
 //metoda toString
 std::string Curve::toString() const {
-    return "Curve: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " 
+    return Shape::toString() + "Curve: " + ", center: (" + std::to_string(center.x) + ", " 
     + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
     + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " 
     + std::to_string(endAngle);

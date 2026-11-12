@@ -11,7 +11,6 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_
 
 void MainWindow::Draw()
 {
-    // float windowHeight = ImGui::GetWindowHeight();
     float menuHeight=0;
     // drawing menu
     if (ImGui::BeginMainMenuBar())
@@ -45,11 +44,11 @@ void MainWindow::Draw()
         );
 
         ImGui::SetNextWindowSize(
-            ImVec2(panelWidth, static_cast<float>(size.y))
+            ImVec2(panelWidth, static_cast<float>(size.y)-300)
         );
 
         ImGui::Begin(
-            "Tools",
+            "Objects",
             nullptr,
             ImGuiWindowFlags_NoMove |
             ImGuiWindowFlags_NoResize
@@ -58,14 +57,35 @@ void MainWindow::Draw()
         // printing info about objects
         vf_scene.infoObj();
 
-        float contentHeight = ImGui::GetWindowHeight()
-            - ImGui::GetStyle().WindowPadding.y * 2
-            - ImGui::GetFrameHeightWithSpacing();
+        ImGui::End();
 
-        float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
+        //float contentHeight = ImGui::GetWindowHeight()
+        //    - ImGui::GetStyle().WindowPadding.y * 2
+        //    - ImGui::GetFrameHeightWithSpacing();
+
+        //float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
 
         //moving curosor so tolls list is on down part 
-        ImGui::SetCursorPosY(contentHeight - toolsHeight);
+        //ImGui::SetCursorPosY(contentHeight - toolsHeight);
+
+        
+        ImGui::SetNextWindowPos(
+            ImVec2(
+                static_cast<float>(size.x) - panelWidth,
+                static_cast<float>(size.y)-300
+            )
+        );
+
+        ImGui::SetNextWindowSize(
+            ImVec2(panelWidth, 300.0)
+        );
+
+        ImGui::Begin(
+            "Tools",
+            nullptr,
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoResize
+        );
 
         ImGui::Separator();
         ImGui::Text("Tools list");
