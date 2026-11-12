@@ -11,6 +11,7 @@ int main()
     Scene scene;
 
     Parser parser(scene);
+    scene.setParser(&parser);
 
     MainWindow window(scene, parser);
     window.Start();

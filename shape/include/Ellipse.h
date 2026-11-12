@@ -24,6 +24,7 @@ class Ellipse : public Shape{
         std::string toString() const override;
 
         void resize(float, float) override;
+        std::string toCommand() const override;
 };
 
 #endif //ELLIPSE_H

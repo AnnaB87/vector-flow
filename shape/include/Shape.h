@@ -28,6 +28,8 @@ class Shape {
         virtual void move(float x, float y) = 0;
         //wirtualna metoda toString()
         virtual std::string toString() const;
+        // virual method toCommand()
+        virtual std::string toCommand() const = 0;
 
         //getters
         int getId() const;

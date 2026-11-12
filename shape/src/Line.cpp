@@ -63,3 +63,18 @@ void Line::resize(float change_x, float change_y)
 
     std::cout << end.x << " " << end.y << '\n';
 }
+std::string Line::toCommand() const
+{
+    float x1 = start.x;
+    float y1 = start.y;
+    float x2 = end.x;
+    float y2 = end.y;
+
+    std::stringstream ss;
+    ss << std::hex << std::setfill('0') 
+       << std::setw(2) << (int)color.r 
+       << std::setw(2) << (int)color.g 
+       << std::setw(2) << (int)color.b;
+
+    return "line " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str(); 
+}

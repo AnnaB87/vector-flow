@@ -52,3 +52,17 @@ void Ellipse::resize(float change_x, float change_y)
     radiusX *= change_x;
     radiusY *= change_y;
 }
+
+std::string Ellipse::toCommand() const
+{
+    float x = center.x;
+    float y = center.y;
+
+    std::stringstream ss;
+    ss << std::hex << std::setfill('0') 
+       << std::setw(2) << (int)color.r 
+       << std::setw(2) << (int)color.g 
+       << std::setw(2) << (int)color.b;
+
+    return "ellipse " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " + ss.str(); 
+}

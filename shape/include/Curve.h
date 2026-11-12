@@ -25,5 +25,6 @@ class Curve : public Shape {
         std::string toString() const override;  
 
         void resize(float, float) override;
+        std::string toCommand() const override;
 };
 #endif // CURVE_H
