@@ -42,7 +42,7 @@ void Ellipse::move(float x, float y) {
 
 //funkcja toString
 std::string Ellipse::toString() const {
-    return "Ellipse: " + Shape::toString() + ", center: (" + std::to_string(center.x) + ", " 
+    return Shape::toString() + "Ellipse: " + ", center: (" + std::to_string(center.x) + ", " 
     + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
     + std::to_string(radiusY);
 }

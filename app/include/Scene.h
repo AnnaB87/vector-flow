@@ -51,7 +51,7 @@ class Scene
         //drawing and writing info about objects
         void draw(sf::RenderTarget& target) const;
         // write inside GUI information about all objects
-        void infoObj() const;
+        void infoObj();
 
         //getters
         sf::Color getBackgroundColor() const {return backgroundColor;}

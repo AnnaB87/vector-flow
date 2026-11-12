@@ -245,8 +245,27 @@ void Scene::draw(sf::RenderTarget& target) const
         }
     }
 }
-void Scene::infoObj() const
+void Scene::infoObj()
 {
     for(const auto& s : shapes)
-        ImGui::Text((s->toString()).data());
+    {
+        ImGui::Button(s->toString().c_str());
+
+        if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) {
+            showObj(s->getId());
+        }
+
+        if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) {
+            ImGui::OpenPopup("ContextMenu");
+        }
+
+        if (ImGui::BeginPopup("ContextMenu")) {
+            if (ImGui::MenuItem("Usuń")) {
+                deleteObj((s->getId()));
+            }
+
+            ImGui::EndPopup();
+    }
+    }
+       // ImGui::Text((s->toString()).data());
 }

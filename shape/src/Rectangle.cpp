@@ -37,7 +37,7 @@ void Rectangle::move(float x, float y){
 
 //funkcja toString()
 std::string Rectangle::toString() const {
-    return "Rectangle: " + Shape::toString() + ", position: (" + std::to_string(position.x) 
+    return Shape::toString() + "Rectangle: " + ", position: (" + std::to_string(position.x) 
     + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 
     + std::to_string(size.y) + ")";
 }
