@@ -107,14 +107,21 @@ void MainWindow::Draw()
         ImGui::Text("rotate");
         ImGui::Text("show");
         ImGui::Text("clear");
+        ImGui::Text("resize");
+        ImGui::Text("color");
+        ImGui::Text("texture");
+        ImGui::Text("outline");
+
+        ImGui::Separator();
+
+        ImGui::Text("zoom");
+        ImGui::Text("unzoom");
 
         ImGui::Separator();
 
         ImGui::Text("write");
         ImGui::Text("read");
         ImGui::Text("save");
-
-        ImGui::Separator();
 
         ImGui::End();
 
