@@ -10,7 +10,7 @@ Parser::Parser(Scene& sceneInstance) : scene(sceneInstance) {
 // new commands
 // - resize id x y -> zmiana rozmiaru (względem środka obiektu) przez factor 
 // - zoom x1 y1 x2 y2 -> powiększenie wybranego obszaru
-// - unzoom/zoom reset -> powrót do pierwotnego rozmiaru (taki jak range) z zachowaniem elementów
+// - unzoom -> powrót do pierwotnego rozmiaru (taki jak range) z zachowaniem elementów
 // - color id c -> zmiana koloru obrysu (wypełnienia nie, bo to już jest w fill)
 // - texture id file -> wypełnienie wzorem graficznym
 // - outline id w -> zmiana grubości obrysu
@@ -357,7 +357,7 @@ void Parser::handleOutline(const std::vector<std::string>& args)
     if(args.size() != 3)
         throw std::invalid_argument("Command *outline* requires 3 args: id, w.");
     
-    float w = parseNumber(args[2]);
+    unsigned float w = parseNumber(args[2]);
     if(isAllKeyword(args[1]))
     {
         scene.outlineAll(w);

@@ -244,3 +244,45 @@ void Scene::infoObj() const
     for(const auto& s : shapes)
         ImGui::Text((s->toString()).data());
 }
+
+// === EXTENDED COMMANDS
+void Scene::resizeObj(int id, float x, float y)
+{
+
+}
+void Scene::resizeAll(float x, float y)
+{
+
+}
+void Scene::zoom(float x1, float y1, float x2, float y2)
+{
+
+}
+void Scene::unzoom()
+{
+
+}
+void Scene::colorObj(int id, sf::Color color)
+{
+
+}
+void Scene::colorAll(sf::Color color)
+{
+
+}
+void Scene::textureObj(int id, const std::string& file)
+{
+
+}
+void Scene::textureAll(const std::string& file)
+{
+
+}
+void Scene::outlineObj(int id, unsigned float w)
+{
+
+}
+void Scene::outlineAll(unsigned float w)
+{
+    
+}

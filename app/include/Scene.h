@@ -52,6 +52,18 @@ class Scene
         //getters
         sf::Color getBackgroundColor() const {return backgroundColor;}
 
+        // extended commands
+        void resizeObj(int id, float x, float y);
+        void resizeAll(float x, float y);
+        void zoom(float x1, float y1, float x2, float y2);
+        void unzoom();
+        void colorObj(int id, sf::Color color);
+        void colorAll(sf::Color color);
+        void textureObj(int id, const std::string& file);
+        void textureAll(const std::string& file);
+        void outlineObj(int id, unsigned float w);
+        void outlineAll(unsigned float w);
+
     private:
         std::vector<std::unique_ptr<Shape>> shapes; // list of all shapes
         float x1_range, x2_range, y1_range, y2_range;
