@@ -17,7 +17,7 @@ void Rectangle::draw(sf::RenderTarget& target) const{
 
     shape.setFillColor(fillColor);
     
-    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    if(hasTexture)
     {
         shape.setFillColor(sf::Color::White);
         shape.setTexture(&fillTexture);
@@ -55,11 +55,18 @@ std::string Rectangle::toCommand() const
     float x2 = position.x + size.x;
     float y2 = position.y + size.y;
 
-    std::stringstream ss;
+    std::stringstream ss, sf;
     ss << std::hex << std::setfill('0') 
        << std::setw(2) << (int)color.r 
        << std::setw(2) << (int)color.g 
        << std::setw(2) << (int)color.b;
+    sf << std::hex << std::setfill('0')
+       << std::setw(2) << (int)fillColor.r 
+       << std::setw(2) << (int)fillColor.g 
+       << std::setw(2) << (int)fillColor.b; 
+    
 
-    return "rectangle " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str(); 
+    return "rectangle " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str()
+            + "\n"
+            + "fill " + std::to_string(id) + " " + sf.str(); 
 }
