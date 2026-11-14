@@ -14,10 +14,16 @@ Scene::Scene()
 
 void Scene::setRange(float x1, float y1, float x2, float y2)
 {
+    float change_x = (x1-x2)/(x1_range-x2_range); 
+    float change_y = (y1-y2)/(y1_range-y2_range); 
+
     x1_range = x1;
     y1_range = y1;
     x2_range = x2;
     y2_range = y2;
+
+    for (auto& s : shapes)
+        s->resize(change_x, change_y);
 }
 
 void Scene::setBackground(sf::Color color)
@@ -239,20 +245,47 @@ void Scene::draw(sf::RenderTarget& target) const
         }
     }
 }
-void Scene::infoObj() const
+void Scene::infoObj()
 {
     for(const auto& s : shapes)
-        ImGui::Text((s->toString()).data());
+    {
+        ImGui::Button(s->toString().c_str());
+
+        if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) {
+            showObj(s->getId());
+        }
+
+        if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) {
+            ImGui::OpenPopup("ContextMenu");
+        }
+
+        if (ImGui::BeginPopup("ContextMenu")) {
+            if (ImGui::MenuItem("Usuń")) {
+                deleteObj((s->getId()));
+            }
+
+            ImGui::EndPopup();
+    }
+    }
+       // ImGui::Text((s->toString()).data());
 }
 
 // === EXTENDED COMMANDS
 void Scene::resizeObj(int id, float x, float y)
 {
-
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->resize(x, y);
+            break;
+        }
+    }    
 }
 void Scene::resizeAll(float x, float y)
 {
-
+    for(auto& s : shapes)
+        s->resize(x, y);
 }
 void Scene::zoom(float x1, float y1, float x2, float y2)
 {
@@ -264,25 +297,49 @@ void Scene::unzoom()
 }
 void Scene::colorObj(int id, sf::Color color)
 {
-
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setColor(color);
+            break;
+        }
+    }
 }
 void Scene::colorAll(sf::Color color)
 {
-
+    for(auto& s : shapes)
+        s->setColor(color);
 }
 void Scene::textureObj(int id, const std::string& file)
 {
-
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setFillTexture(file);
+            break;
+        }
+    }
 }
 void Scene::textureAll(const std::string& file)
 {
-
+    for(auto& s : shapes)
+        s->setFillTexture(file);   
 }
-void Scene::outlineObj(int id, unsigned float w)
+void Scene::outlineObj(int id, float w)
 {
-
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setOutlineWidth(w);
+            break;
+        }
+    }
 }
-void Scene::outlineAll(unsigned float w)
+void Scene::outlineAll(float w)
 {
-    
+    for(auto& s : shapes)
+        s->setOutlineWidth(w);    
 }

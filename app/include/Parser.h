@@ -21,6 +21,7 @@ class Parser
 
         void registerCommands();
 
+        // handlers
         void handleRange(const std::vector<std::string>& args);
         void handleBackground(const std::vector<std::string>& args);
         void handleLine(const std::vector<std::string>& args);

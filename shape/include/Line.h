@@ -13,7 +13,8 @@ class Line : public Shape{
 
     public:
         //konstruktor
-        Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, float outlineWidth = 5.0f);
+        Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, 
+            float outlineWidth = 5.0f);
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
@@ -21,6 +22,8 @@ class Line : public Shape{
         void move(float x, float y) override;
         //funkcja toString()
         std::string toString() const override;
+
+        void resize(float, float) override;
         std::string toCommand() const override;
 };
 #endif //LINE_H

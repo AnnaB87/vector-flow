@@ -1,7 +1,9 @@
 #include "Line.h"
+#include <iostream>
 
 //konstruktor
-Line::Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), start(start), end(end){}
+Line::Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, 
+    float outlineWidth) : Shape(id, color, outlineWidth), start(start), end(end){}
 
 //funkcja draw
 void Line::draw(sf::RenderTarget& target) const{
@@ -22,6 +24,12 @@ void Line::draw(sf::RenderTarget& target) const{
     shape.setRotation(sf::degrees(lineAngle + angle));
     shape.setFillColor(color);
 
+    if (!(fillTexture.getSize() == sf::Vector2u{0,0}))
+    {
+        shape.setFillColor(sf::Color::White);
+        shape.setTexture(&fillTexture);
+    }
+
     target.draw(shape);
 }
 
@@ -36,9 +44,25 @@ void Line::move(float x, float y) {
 
 //funkcja toString
 std::string Line::toString() const {
-    return "Line: " + Shape::toString() + ", start: (" + std::to_string(start.x) + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " + std::to_string(end.y) + ")";
+    return Shape::toString() + "Line: " + ", start: (" + std::to_string(start.x) 
+    + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " 
+    + std::to_string(end.y) + ")";
 }
 
+void Line::resize(float change_x, float change_y) 
+{
+    std::cout << end.x << " " << end.y << '\n';
+    
+    double x_len = start.x - end.x;
+    x_len *= change_x;
+    end.x += x_len;
+
+    double y_len = start.y - end.y;
+    y_len *= change_y;
+    end.y += y_len;
+
+    std::cout << end.x << " " << end.y << '\n';
+}
 std::string Line::toCommand() const
 {
     float x1 = start.x;

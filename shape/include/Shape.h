@@ -11,13 +11,15 @@ class Shape {
     protected:
         int id; //id
         sf::Color color; //kolor
+        sf::Texture fillTexture;
+        bool hasTexture = false;
         float angle; //kąt
         float outlineWidth; //obramowanie
         sf::Color fillColor; //wypełnienie koloru
     
     public: 
         //konstruktor
-        Shape(int id, sf::Color color, float outlineWidth = 1.0f);
+        Shape(int id, sf::Color color, float outlineWidth = 5.0f);
         //destruktor 
         virtual ~Shape() = default;
 
@@ -30,7 +32,6 @@ class Shape {
         // virual method toCommand()
         virtual std::string toCommand() const = 0;
 
-
         //getters
         int getId() const;
         sf::Color getColor() const;
@@ -42,6 +43,8 @@ class Shape {
         void setAngle(float angle);
         void setOutlineWidth(float width);
         void setFillColor(sf::Color color);
+        void setFillTexture(const std::string& file);
+        virtual void resize(float, float) = 0;
 };
 
 #endif

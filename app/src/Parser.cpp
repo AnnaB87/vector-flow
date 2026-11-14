@@ -357,7 +357,7 @@ void Parser::handleOutline(const std::vector<std::string>& args)
     if(args.size() != 3)
         throw std::invalid_argument("Command *outline* requires 3 args: id, w.");
     
-    unsigned float w = parseNumber(args[2]);
+    float w = parseNumber(args[2]);
     if(isAllKeyword(args[1]))
     {
         scene.outlineAll(w);

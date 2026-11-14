@@ -11,7 +11,8 @@ class Rectangle : public Shape{
 
     public:
         //konstruktor
-        Rectangle(int id, sf::Vector2f position, sf::Vector2f size, sf::Color color, float outlineWidth = 5.0f);
+        Rectangle(int id, sf::Vector2f position, sf::Vector2f size, sf::Color color, 
+            float outlineWidth = 5.0f);
 
         //funkcja draw
         void draw(sf::RenderTarget& target) const override;
@@ -19,6 +20,8 @@ class Rectangle : public Shape{
         void move(float x, float y) override;
         //funkcja toString()
         std::string toString() const override;
+
+        void resize(float, float) override;
         std::string toCommand() const override;
 };
 
