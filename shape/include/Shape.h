@@ -12,6 +12,7 @@ class Shape {
         int id; //id
         sf::Color color; //kolor
         sf::Texture fillTexture;
+        bool hasTexture = false;
         float angle; //kąt
         float outlineWidth; //obramowanie
         sf::Color fillColor; //wypełnienie koloru
@@ -42,7 +43,7 @@ class Shape {
         void setAngle(float angle);
         void setOutlineWidth(float width);
         void setFillColor(sf::Color color);
-        void setFillTexture(sf::Texture& texture);
+        void setFillTexture(const std::string& file);
         virtual void resize(float, float) = 0;
 };
 

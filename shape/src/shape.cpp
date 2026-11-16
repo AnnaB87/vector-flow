@@ -46,7 +46,8 @@ void Shape::setFillColor(sf::Color newColor){
     fillColor = newColor;
 }
 
-void Shape::setFillTexture(sf::Texture& newTexture)
+void Shape::setFillTexture(const std::string& file)
 {
-    fillTexture = newTexture;
+    if(fillTexture.loadFromFile(file))
+        hasTexture = true;
 }

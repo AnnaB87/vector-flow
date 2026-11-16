@@ -7,6 +7,15 @@ Parser::Parser(Scene& sceneInstance) : scene(sceneInstance) {
     registerCommands();
 }
 
+// new commands
+// - resize id x y -> zmiana rozmiaru (względem środka obiektu) przez factor 
+// - zoom x1 y1 x2 y2 -> powiększenie wybranego obszaru
+// - unzoom -> powrót do pierwotnego rozmiaru (taki jak range) z zachowaniem elementów
+// - color id c -> zmiana koloru obrysu (wypełnienia nie, bo to już jest w fill)
+// - texture id file -> wypełnienie wzorem graficznym
+// - outline id w -> zmiana grubości obrysu
+
+
 void Parser::registerCommands()
 {
     commandMap["range"] = [this](const std::vector<std::string>& args) { handleRange(args); };
@@ -25,6 +34,13 @@ void Parser::registerCommands()
     commandMap["write"] = [this](const std::vector<std::string>& args) { handleWrite(args); };
     commandMap["read"] = [this](const std::vector<std::string>& args) { handleRead(args); };
     commandMap["save"] = [this](const std::vector<std::string>& args) { handleSave(args); };
+    // extended commands
+    commandMap["resize"] = [this](const std::vector<std::string>& args) { handleResize(args); };
+    commandMap["zoom"] = [this](const std::vector<std::string>& args) { handleZoom(args); };
+    commandMap["unzoom"] = [this](const std::vector<std::string>& args) { handleUnzoom(args); };
+    commandMap["color"] = [this](const std::vector<std::string>& args) { handleColor(args); };
+    commandMap["texture"] = [this](const std::vector<std::string>& args) { handleTexture(args); };
+    commandMap["outline"] = [this](const std::vector<std::string>& args) { handleOutline(args); };
 }
 
 bool Parser::parseCommand(const std::string& input)
@@ -265,6 +281,92 @@ void Parser::handleSave(const std::vector<std::string>& args)
     std::string file = args[3];
     
     scene.save(w, h, file);
+}
+
+// === EXTENTED COMMANDS
+void Parser::handleResize(const std::vector<std::string>& args)
+{
+    if(args.size() != 4)
+        throw std::invalid_argument("Command *resize* requires 3 args: id, x, y.");
+    
+    float x = parseNumber(args[2]);
+    float y = parseNumber(args[3]);
+    if(isAllKeyword(args[1]))
+    {
+        scene.resizeAll(x, y);
+    }
+    else
+    {
+        int id = static_cast<int>(parseNumber(args[1]));
+        scene.resizeObj(id, x, y);
+    }
+}
+void Parser::handleZoom(const std::vector<std::string>& args)
+{
+    if(args.size() != 5)
+        throw std::invalid_argument("Command *zoom* requires 4 args: x1, y1, x2, y2.");
+    
+    float x1 = parseNumber(args[1]);
+    float y1 = parseNumber(args[2]);
+    float x2 = parseNumber(args[3]);
+    float y2 = parseNumber(args[4]);
+
+    scene.zoom(x1, y1, x2, y2);
+}
+void Parser::handleUnzoom(const std::vector<std::string>& args)
+{
+    if(args.size() != 1)
+        throw std::invalid_argument("Command *unzoom* requires 0 args.");
+    
+    scene.unzoom();
+}
+void Parser::handleColor(const std::vector<std::string>& args)
+{
+    if(args.size() != 3)
+        throw std::invalid_argument("Command *color* requires 2 args: id, c.");
+    
+    sf::Color c = parseHexColor(args[2]);
+    if(isAllKeyword(args[1]))
+    {
+        scene.colorAll(c);
+    }
+    else
+    {
+        int id = static_cast<int>(parseNumber(args[1]));
+        scene.colorObj(id, c);
+    }
+}
+void Parser::handleTexture(const std::vector<std::string>& args)
+{
+    if(args.size() != 3)
+        throw std::invalid_argument("Command *texture* requires 2 args: id, file.");
+    
+    std::string file = args[2];
+    if(isAllKeyword(args[1]))
+    {
+        scene.textureAll(file);
+    }
+    else
+    {
+        int id = static_cast<int>(parseNumber(args[1]));
+        scene.textureObj(id, file);
+    }
+}
+void Parser::handleOutline(const std::vector<std::string>& args)
+{
+    if(args.size() != 3)
+        throw std::invalid_argument("Command *outline* requires 3 args: id, w.");
+    
+    float w = parseNumber(args[2]);
+    if(isAllKeyword(args[1]))
+    {
+        scene.outlineAll(w);
+    }
+    else
+    {
+        int id = static_cast<int>(parseNumber(args[1]));
+        scene.outlineObj(id, w);
+    }
 }
 
 // === HELPERS ===

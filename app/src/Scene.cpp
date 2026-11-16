@@ -268,4 +268,80 @@ void Scene::infoObj()
             ImGui::EndPopup();
         }
     }
+    }
+       // ImGui::Text((s->toString()).data());
+}
+
+// === EXTENDED COMMANDS
+void Scene::resizeObj(int id, float x, float y)
+{
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->resize(x, y);
+            break;
+        }
+    }    
+}
+void Scene::resizeAll(float x, float y)
+{
+    for(auto& s : shapes)
+        s->resize(x, y);
+}
+void Scene::zoom(float x1, float y1, float x2, float y2)
+{
+
+}
+void Scene::unzoom()
+{
+
+}
+void Scene::colorObj(int id, sf::Color color)
+{
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setColor(color);
+            break;
+        }
+    }
+}
+void Scene::colorAll(sf::Color color)
+{
+    for(auto& s : shapes)
+        s->setColor(color);
+}
+void Scene::textureObj(int id, const std::string& file)
+{
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setFillTexture(file);
+            break;
+        }
+    }
+}
+void Scene::textureAll(const std::string& file)
+{
+    for(auto& s : shapes)
+        s->setFillTexture(file);   
+}
+void Scene::outlineObj(int id, float w)
+{
+    for(auto& s : shapes)
+    {
+        if(s->getId() == id)
+        {
+            s->setOutlineWidth(w);
+            break;
+        }
+    }
+}
+void Scene::outlineAll(float w)
+{
+    for(auto& s : shapes)
+        s->setOutlineWidth(w);    
 }
