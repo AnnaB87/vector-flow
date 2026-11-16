@@ -259,12 +259,14 @@ void Scene::infoObj()
             ImGui::OpenPopup("ContextMenu");
         }
 
+        //open menu with options
         if (ImGui::BeginPopup("ContextMenu")) {
-            if (ImGui::MenuItem("Usuń")) {
+            if (ImGui::MenuItem("Delete")) {
                 deleteObj((s->getId()));
             }
 
             ImGui::EndPopup();
+        }
     }
     }
        // ImGui::Text((s->toString()).data());
