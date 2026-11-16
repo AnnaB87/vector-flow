@@ -12,7 +12,8 @@
 #include "Parser.h"
 #include "Shape.h"
 
-//MainWinodw of the app
+// MainWinodw of the app
+// Draws whole window and sends commends to proper class
 class MainWindow
 {
     public:
@@ -24,9 +25,6 @@ class MainWindow
     void Start();
 
     private:
-    //size of window (base 1 x 1)
-    double vf_x;
-    double vf_y;
 
     //drawing whole app
     void Draw();

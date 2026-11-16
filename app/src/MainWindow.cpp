@@ -1,7 +1,7 @@
 #include "MainWindow.h"
 #include <iostream>
 
-MainWindow::MainWindow(Scene& s, Parser& p) : vf_x(1), vf_y(1), vf_scene(s), vf_parser(p)
+MainWindow::MainWindow(Scene& s, Parser& p) : vf_scene(s), vf_parser(p)
 {
     window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
     window.setFramerateLimit(144);
@@ -58,21 +58,11 @@ void MainWindow::Draw()
         vf_scene.infoObj();
 
         ImGui::End();
-
-        //float contentHeight = ImGui::GetWindowHeight()
-        //    - ImGui::GetStyle().WindowPadding.y * 2
-        //    - ImGui::GetFrameHeightWithSpacing();
-
-        //float toolsHeight = ImGui::GetTextLineHeightWithSpacing() * 17;
-
-        //moving curosor so tolls list is on down part 
-        //ImGui::SetCursorPosY(contentHeight - toolsHeight);
-
         
         ImGui::SetNextWindowPos(
             ImVec2(
                 static_cast<float>(size.x) - panelWidth,
-                static_cast<float>(size.y)-300
+                static_cast<float>(size.y) - 300
             )
         );
 
