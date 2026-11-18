@@ -25,6 +25,7 @@ class Ellipse : public Shape{
 
         void resize(float, float) override;
         std::string toCommand() const override;
+        bool intersects(float minX, float minY, float maxX, float maxY) const override;
 };
 
 #endif //ELLIPSE_H

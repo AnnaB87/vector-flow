@@ -70,3 +70,15 @@ std::string Rectangle::toCommand() const
             + "\n"
             + "fill " + std::to_string(id) + " " + sf.str(); 
 }
+
+bool Rectangle::intersects(float minX, float minY, float maxX, float maxY) const
+{
+    float minX_shape = std::min(position.x, position.x + size.x);
+    float maxX_shape = std::max(position.x, position.x + size.x);
+    float minY_shape = std::min(position.y, position.y + size.y);
+    float maxY_shape = std::max(position.y, position.y + size.y);
+
+    if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
+        return false;
+    return true;
+}

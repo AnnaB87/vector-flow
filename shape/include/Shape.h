@@ -29,8 +29,10 @@ class Shape {
         virtual void move(float x, float y) = 0;
         //wirtualna metoda toString()
         virtual std::string toString() const;
-        // virual method toCommand()
+        // virtual method toCommand()
         virtual std::string toCommand() const = 0;
+        // virtual method for intersecting shapes
+        virtual bool intersects(float minX, float minY, float maxX, float maxY) const = 0;
 
         //getters
         int getId() const;

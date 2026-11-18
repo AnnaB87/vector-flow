@@ -78,3 +78,15 @@ std::string Line::toCommand() const
 
     return "line " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str(); 
 }
+
+bool Line::intersects(float minX, float minY, float maxX, float maxY) const
+{
+    float minX_shape = std::min(start.x, end.x);
+    float maxX_shape = std::max(start.x, end.x);
+    float minY_shape = std::min(start.y, end.y);
+    float maxY_shape = std::max(start.y, end.y);
+
+    if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
+        return false;
+    return true;
+}

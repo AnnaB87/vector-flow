@@ -1,5 +1,13 @@
 #ifndef SCENE_H
 #define SCENE_H
+
+#ifndef NOGDI
+#define NOGDI
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+
 #include <vector>
 #include <SFML/Graphics.hpp>
 
@@ -80,6 +88,12 @@ class Scene
         sf::Clock showClock;
         bool isShowingSingle = false;
         bool showAllFlag = false;
+
+        void validateBounds(float minX_shape, float minY_shape, float maxX_shape, float maxY_shape) const;
+        sf::View createRangeView() const;
+        void setClipping(sf::RenderTarget& target, const sf::View& view, bool enable) const;
+        void drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, 
+                   float scaleFactor, bool currentlyShowing) const;
 };
 
 #endif // SCENE_H
