@@ -145,6 +145,7 @@ void Scene::clear()
     setRange(0, 0, 1, 1);
     backgroundColor = sf::Color::Black;
     nextId = 1;
+    isZoomed = false;
     commandHistory.clear();
 }
 
@@ -290,11 +291,20 @@ void Scene::resizeAll(float x, float y)
 }
 void Scene::zoom(float x1, float y1, float x2, float y2)
 {
+    if (x1 == x2 || y1 == y2) {
+        std::cerr << "Invalid zoom area: zero width or height." << std::endl;
+        return;
+    }
 
+    zoom_x1 = x1;
+    zoom_y1 = y1;
+    zoom_x2 = x2;
+    zoom_y2 = y2;
+    isZoomed = true;
 }
 void Scene::unzoom()
 {
-
+    isZoomed = false;
 }
 void Scene::colorObj(int id, sf::Color color)
 {
@@ -361,13 +371,18 @@ void Scene::validateBounds(float minX_shape, float minY_shape, float maxX_shape,
 
 sf::View Scene::createRangeView() const
 {
-    float width = x2_range - x1_range;
-    float height = y2_range - y1_range;
+    float vx1 = isZoomed ? zoom_x1 : x1_range;
+    float vy1 = isZoomed ? zoom_y1 : y1_range;
+    float vx2 = isZoomed ? zoom_x2 : x2_range;
+    float vy2 = isZoomed ? zoom_y2 : y2_range;
+
+    float width = vx2 - vx1;
+    float height = vy2 - vy1;
     if (width == 0.0f) width = 1.0f;
     if (height == 0.0f) height = 1.0f;
 
     sf::View view;
-    view.setCenter(sf::Vector2f(x1_range + width / 2.0f, y1_range + height / 2.0f));
+    view.setCenter(sf::Vector2f(vx1 + width / 2.0f, vy1 + height / 2.0f));
     view.setSize(sf::Vector2f(width, -height));
     return view;
 }

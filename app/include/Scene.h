@@ -90,6 +90,13 @@ class Scene
         sf::View createRangeView() const;
         void drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, 
                    float scaleFactor, bool currentlyShowing) const;
+
+        // zoom state (view only, does not change drawing range)
+        bool isZoomed = false;
+        float zoom_x1 = 0.0f;
+        float zoom_y1 = 0.0f;
+        float zoom_x2 = 1.0f;
+        float zoom_y2 = 1.0f;
 };
 
 #endif // SCENE_H
