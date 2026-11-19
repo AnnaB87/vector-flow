@@ -59,6 +59,25 @@ bool Parser::parseCommand(const std::string& input)
         try
         {
             it->second(tokens);
+
+            // commands that are not written to history
+            if (commandName != "clear" &&
+                commandName != "write" &&
+                commandName != "read"  &&
+                commandName != "save"  &&
+                commandName != "show"  &&
+                commandName != "zoom"  &&
+                commandName != "unzoom")
+            {
+                std::ostringstream oss;
+                for (size_t i = 0; i < tokens.size(); ++i) 
+                {
+                    if (i > 0) 
+                        oss << " ";
+                    oss << tokens[i];
+                }
+                scene.recordCommand(oss.str());
+            }
             return true;
         }
         catch(const std::exception& e)

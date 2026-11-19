@@ -7,7 +7,6 @@
 #include <fstream>
 #include <imgui.h>
 #include <iostream>
-#include <SFML/OpenGL.hpp>
 
 Scene::Scene() 
     : x1_range(0), x2_range(1), y1_range(0), y2_range(1), 
@@ -35,7 +34,7 @@ void Scene::addLine(float x1, float y1, float x2, float y2, sf::Color color)
 
 void Scene::addRectangle(float x1, float y1, float x2, float y2, sf::Color color)
 {
-    validateBounds(std::min(x1,x2), std::min(y1,y2), std::max(x1,x1), std::max(y1,y2));
+    validateBounds(std::min(x1,x2), std::min(y1,y2), std::max(x1,x2), std::max(y1,y2));
     float width = x2 - x1;
     float height = y2 - y1;
     shapes.push_back(std::make_unique<Rectangle>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(width, height), color));
@@ -113,7 +112,7 @@ void Scene::rotateObj(int id, float x, float y, float a)
     {
         if(s->getId() == id)
         {
-            s->setAngle(s->getAngle() + a);
+            s->rotateAround(x, y, a);
             break;
         }
     }
@@ -122,7 +121,7 @@ void Scene::rotateObj(int id, float x, float y, float a)
 void Scene::rotateAll(float x, float y, float a)
 {
     for(auto& s : shapes)
-        s->setAngle(s->getAngle() + a);    
+        s->rotateAround(x, y, a);   
 }
 
 void Scene::showObj(int id)
@@ -145,28 +144,30 @@ void Scene::clear()
     deleteAll();
     setRange(0, 0, 1, 1);
     backgroundColor = sf::Color::Black;
+    nextId = 1;
+    commandHistory.clear();
 }
 
 // files
 void Scene::write(const std::string& file)
 {
     std::ofstream outFile(file);
-    if(!outFile.is_open()){
+    if (!outFile.is_open()) {
         std::cerr << "Cannot open file to write: " << file << std::endl;
         return;
     }
 
     outFile << "range " << x1_range << " " << y1_range << " " << x2_range << " " << y2_range << "\n";
+
     std::stringstream ssBg;
-    ssBg << std::hex << std::setfill('0') 
-         << std::setw(2) << (int)backgroundColor.r 
-         << std::setw(2) << (int)backgroundColor.g 
-         << std::setw(2) << (int)backgroundColor.b;
+    ssBg << std::hex << std::setfill('0')
+         << std::setw(2) << static_cast<int>(backgroundColor.r)
+         << std::setw(2) << static_cast<int>(backgroundColor.g)
+         << std::setw(2) << static_cast<int>(backgroundColor.b);
     outFile << "background " << ssBg.str() << "\n";
 
-    for(const auto& s : shapes)
-    {
-        outFile << s->toCommand() << std::endl;
+    for (const auto& cmd : commandHistory) {
+        outFile << cmd << "\n";
     }
 
     outFile.close();
@@ -185,18 +186,16 @@ void Scene::read(const std::string& file)
         return;
     }
 
-    m_parser->parseCommand("clear");
-    nextId = 1;
+    clear();
 
     std::string line;
-    while (std::getline(inFile, line))
-    {
-        if (line.empty()) 
+    while (std::getline(inFile, line)) {
+        if (line.empty())
             continue;
         m_parser->parseCommand(line);
     }
 
-    inFile.close();    
+    inFile.close();   
 }
 
 void Scene::save(unsigned int w, unsigned int h, const std::string& file)
@@ -226,8 +225,6 @@ void Scene::draw(sf::RenderTarget& target) const
     sf::View rangeView = createRangeView();
     target.setView(rangeView);
 
-    setClipping(target, rangeView, true);
-
     float width = std::abs(x2_range - x1_range);
     if (width == 0.0f) width = 1.0f;
     float scaleFactor = width / static_cast<float>(target.getSize().x);
@@ -239,7 +236,6 @@ void Scene::draw(sf::RenderTarget& target) const
         drawShape(target, s, scaleFactor, currentlyShowing);
     }
 
-    setClipping(target, rangeView, false);
     target.setView(oldView);
 }
 
@@ -267,6 +263,12 @@ void Scene::infoObj()
         }
     }
        // ImGui::Text((s->toString()).data());
+}
+
+void Scene::recordCommand(const std::string& cmd)
+{
+    if (!cmd.empty())
+        commandHistory.push_back(cmd);
 }
 
 // === EXTENDED COMMANDS
@@ -368,36 +370,6 @@ sf::View Scene::createRangeView() const
     view.setCenter(sf::Vector2f(x1_range + width / 2.0f, y1_range + height / 2.0f));
     view.setSize(sf::Vector2f(width, -height));
     return view;
-}
-
-void Scene::setClipping(sf::RenderTarget& target, const sf::View& view, bool enable) const
-{
-    auto* window = dynamic_cast<sf::RenderWindow*>(&target);
-    if (!window) return;
-
-    if (!enable)
-    {
-        glDisable(GL_SCISSOR_TEST);
-        return;
-    }
-
-    float minX = std::min(x1_range, x2_range);
-    float maxX = std::max(x1_range, x2_range);
-    float minY = std::min(y1_range, y2_range);
-    float maxY = std::max(y1_range, y2_range);
-
-    sf::Vector2u winSize = window->getSize();
-    
-    sf::Vector2i p1 = target.mapCoordsToPixel(sf::Vector2f(minX, minY), view);
-    sf::Vector2i p2 = target.mapCoordsToPixel(sf::Vector2f(maxX, maxY), view);
-
-    int left = static_cast<int>(std::min(p1.x, p2.x));
-    int bottom = static_cast<int>(std::min(p1.y, p2.y));
-    int wPx = static_cast<int>(std::abs(p2.x - p1.x));
-    int hPx = static_cast<int>(std::abs(p2.y - p1.y));
-
-    glEnable(GL_SCISSOR_TEST);
-    glScissor(left, winSize.y - (bottom + hPx), wPx, hPx);
 }
 
 void Scene::drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, float scaleFactor, bool currentlyShowing) const

@@ -22,8 +22,8 @@ class Rectangle : public Shape{
         std::string toString() const override;
 
         void resize(float, float) override;
-        std::string toCommand() const override;
         bool intersects(float minX, float minY, float maxX, float maxY) const override;
+        void rotateAround(float cx, float cy, float angleDeg) override;
 };
 
 

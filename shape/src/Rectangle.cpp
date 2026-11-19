@@ -48,29 +48,6 @@ void Rectangle::resize(float change_x, float change_y)
     size.y *= change_y;
 }
 
-std::string Rectangle::toCommand() const
-{
-    float x1 = position.x;
-    float y1 = position.y;
-    float x2 = position.x + size.x;
-    float y2 = position.y + size.y;
-
-    std::stringstream ss, sf;
-    ss << std::hex << std::setfill('0') 
-       << std::setw(2) << (int)color.r 
-       << std::setw(2) << (int)color.g 
-       << std::setw(2) << (int)color.b;
-    sf << std::hex << std::setfill('0')
-       << std::setw(2) << (int)fillColor.r 
-       << std::setw(2) << (int)fillColor.g 
-       << std::setw(2) << (int)fillColor.b; 
-    
-
-    return "rectangle " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str()
-            + "\n"
-            + "fill " + std::to_string(id) + " " + sf.str(); 
-}
-
 bool Rectangle::intersects(float minX, float minY, float maxX, float maxY) const
 {
     float minX_shape = std::min(position.x, position.x + size.x);
@@ -81,4 +58,18 @@ bool Rectangle::intersects(float minX, float minY, float maxX, float maxY) const
     if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
         return false;
     return true;
+}
+
+void Rectangle::rotateAround(float cx, float cy, float angleDeg) 
+{
+    float rad = angleDeg * 3.14159265f / 180.f;
+    float s = std::sin(rad);
+    float c = std::cos(rad);
+
+    float dx = position.x - cx;
+    float dy = position.y - cy;
+    position.x = cx + dx * c - dy * s;
+    position.y = cy + dx * s + dy * c;
+
+    angle += angleDeg;
 }

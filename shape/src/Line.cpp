@@ -63,21 +63,6 @@ void Line::resize(float change_x, float change_y)
 
     std::cout << end.x << " " << end.y << '\n';
 }
-std::string Line::toCommand() const
-{
-    float x1 = start.x;
-    float y1 = start.y;
-    float x2 = end.x;
-    float y2 = end.y;
-
-    std::stringstream ss;
-    ss << std::hex << std::setfill('0') 
-       << std::setw(2) << (int)color.r 
-       << std::setw(2) << (int)color.g 
-       << std::setw(2) << (int)color.b;
-
-    return "line " + std::to_string(x1) + " " + std::to_string(y1) + " " + std::to_string(x2) + " " + std::to_string(y2) + " " + ss.str(); 
-}
 
 bool Line::intersects(float minX, float minY, float maxX, float maxY) const
 {
@@ -89,4 +74,22 @@ bool Line::intersects(float minX, float minY, float maxX, float maxY) const
     if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
         return false;
     return true;
+}
+
+void Line::rotateAround(float cx, float cy, float angleDeg) 
+{
+    float rad = angleDeg * 3.14159265f / 180.f;
+    float s = std::sin(rad);
+    float c = std::cos(rad);
+
+    auto rot = [&](sf::Vector2f& p) {
+        float dx = p.x - cx;
+        float dy = p.y - cy;
+        p.x = cx + dx * c - dy * s;
+        p.y = cy + dx * s + dy * c;
+    };
+
+    rot(start);
+    rot(end);
+    angle += angleDeg;
 }
