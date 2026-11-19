@@ -23,6 +23,9 @@ sf::Color Shape::getColor() const {
 float Shape::getAngle() const {
     return angle;
 }
+const std::string& Shape::getTexturePath() const {
+    return texturePath;
+}
 
 
 //setterys
@@ -48,6 +51,7 @@ void Shape::setFillColor(sf::Color newColor){
 
 void Shape::setFillTexture(const std::string& file)
 {
+    texturePath = file;
     if(fillTexture.loadFromFile(file))
         hasTexture = true;
 }

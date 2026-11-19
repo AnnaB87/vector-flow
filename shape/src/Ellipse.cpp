@@ -53,16 +53,28 @@ void Ellipse::resize(float change_x, float change_y)
     radiusY *= change_y;
 }
 
-std::string Ellipse::toCommand() const
+bool Ellipse::intersects(float minX, float minY, float maxX, float maxY) const
 {
-    float x = center.x;
-    float y = center.y;
+    float minX_shape = center.x - radiusX;
+    float maxX_shape = center.x + radiusX;
+    float minY_shape = center.y - radiusY;
+    float maxY_shape = center.y + radiusY;
 
-    std::stringstream ss;
-    ss << std::hex << std::setfill('0') 
-       << std::setw(2) << (int)color.r 
-       << std::setw(2) << (int)color.g 
-       << std::setw(2) << (int)color.b;
+    if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
+        return false;
+    return true;
+}
 
-    return "ellipse " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " + ss.str(); 
+void Ellipse::rotateAround(float cx, float cy, float angleDeg) 
+{
+    float rad = angleDeg * 3.14159265f / 180.f;
+    float s = std::sin(rad);
+    float c = std::cos(rad);
+
+    float dx = center.x - cx;
+    float dy = center.y - cy;
+    center.x = cx + dx * c - dy * s;
+    center.y = cy + dx * s + dy * c;
+
+    angle += angleDeg;
 }

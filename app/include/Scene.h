@@ -53,8 +53,12 @@ class Scene
         // write inside GUI information about all objects
         void infoObj();
 
+        // records each command that user have written
+        void recordCommand(const std::string& cmd);
+
         //getters
         sf::Color getBackgroundColor() const {return backgroundColor;}
+        const std::vector<std::string>& getCommandHistory() const { return commandHistory; }
 
         // extended commands
         void resizeObj(int id, float x, float y);
@@ -69,6 +73,7 @@ class Scene
         void outlineAll(float w);
 
     private:
+        std::vector<std::string> commandHistory;
         std::vector<std::unique_ptr<Shape>> shapes; // list of all shapes
         float x1_range, x2_range, y1_range, y2_range;
         sf::Color backgroundColor; 
@@ -80,6 +85,18 @@ class Scene
         sf::Clock showClock;
         bool isShowingSingle = false;
         bool showAllFlag = false;
+
+        void validateBounds(float minX_shape, float minY_shape, float maxX_shape, float maxY_shape) const;
+        sf::View createRangeView() const;
+        void drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, 
+                   float scaleFactor, bool currentlyShowing) const;
+
+        // zoom state (view only, does not change drawing range)
+        bool isZoomed = false;
+        float zoom_x1 = 0.0f;
+        float zoom_y1 = 0.0f;
+        float zoom_x2 = 1.0f;
+        float zoom_y2 = 1.0f;
 };
 
 #endif // SCENE_H

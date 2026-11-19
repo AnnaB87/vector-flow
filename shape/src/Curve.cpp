@@ -54,23 +54,28 @@ void Curve::resize(float change_x, float change_y)
     radiusY *= change_y;
 }
 
-std::string Curve::toCommand() const
+bool Curve::intersects(float minX, float minY, float maxX, float maxY) const
 {
-    float x = center.x;
-    float y = center.y;
+    float minX_shape = center.x - radiusX;
+    float maxX_shape = center.x + radiusX;
+    float minY_shape = center.y - radiusY;
+    float maxY_shape = center.y + radiusY;
 
-    std::stringstream ss, sf;
-    ss << std::hex << std::setfill('0') 
-       << std::setw(2) << (int)color.r 
-       << std::setw(2) << (int)color.g 
-       << std::setw(2) << (int)color.b;
-    sf << std::hex << std::setfill('0')
-       << std::setw(2) << (int)fillColor.r 
-       << std::setw(2) << (int)fillColor.g 
-       << std::setw(2) << (int)fillColor.b; 
+    if(minX_shape < minX || maxX_shape > maxX || minY_shape < minY || maxY_shape > maxY)
+        return false;
+    return true;
+}
 
-    return "arc " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(radiusX) + " " + std::to_string(radiusY) + " " 
-            + std::to_string(startAngle) + " " + std::to_string(endAngle) + " " + ss.str()
-            + "\n"
-            + "fill " + std::to_string(id) + " " + sf.str(); 
+void Curve::rotateAround(float cx, float cy, float angleDeg) 
+{
+    float rad = angleDeg * 3.14159265f / 180.f;
+    float s = std::sin(rad);
+    float c = std::cos(rad);
+
+    float dx = center.x - cx;
+    float dy = center.y - cy;
+    center.x = cx + dx * c - dy * s;
+    center.y = cy + dx * s + dy * c;
+
+    angle += angleDeg;
 }
