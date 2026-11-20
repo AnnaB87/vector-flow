@@ -261,6 +261,7 @@ void Scene::infoObj()
             }
 
             ImGui::EndPopup();
+            break; // to fix, for now so it does not cause segmation fault
         }
     }
        // ImGui::Text((s->toString()).data());

@@ -11,35 +11,16 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_scene(s), vf_parser(p)
 
 void MainWindow::Draw()
 {
-    float menuHeight=0;
     // drawing menu
-    if (ImGui::BeginMainMenuBar())
-    {
-        if(ImGui::BeginMenu("file")) 
-        {
-            if (ImGui::MenuItem("open")) {}
-            if (ImGui::MenuItem("save")) {}
-            if (ImGui::MenuItem("save as")) {}
-            if (ImGui::MenuItem("new")) {}
-            ImGui::EndMenu();
-        }
-        if (ImGui::BeginMenu("Info"))
-        {
-            if (ImGui::MenuItem("about")) {}
-            ImGui::EndMenu();
-        }
-        menuHeight = ImGui::GetWindowHeight(); 
-        ImGui::EndMainMenuBar();
-    }
 
     //tools on the right
-    const float panelWidth = 250.0f;
+    const float panelWidth = 300.0f;
         const auto size = window.getSize();
 
         ImGui::SetNextWindowPos(
             ImVec2(
                 static_cast<float>(size.x) - panelWidth,
-                menuHeight
+                0
             )
         );
 
