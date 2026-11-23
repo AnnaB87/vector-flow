@@ -52,6 +52,23 @@ void Shape::setFillColor(sf::Color newColor){
 void Shape::setFillTexture(const std::string& file)
 {
     texturePath = file;
-    if(fillTexture.loadFromFile(file))
-        hasTexture = true;
+    hasTexture = false;
+
+    const char* prefixes[] = {
+        "textures/",
+        "../textures/",
+        "../../textures/"
+    };
+
+    for (const char* prefix : prefixes)
+    {
+        std::string candidate = std::string(prefix) + file;
+        if (fillTexture.loadFromFile(candidate))
+        {
+            hasTexture = true;
+            return;
+        }
+    }
+
+    std::cerr << "Cannot load texture from textures/: " << file << std::endl;
 }
