@@ -128,9 +128,6 @@ void MainWindow::Draw()
         inputText[0] = '\0'; // change input to empty
     }
 
-    //displaying created gui
-    window.display();
-    window.clear(vf_scene.getBackgroundColor());
     ImGui::End();
 }
 
@@ -148,12 +145,15 @@ void MainWindow::Start()
                 window.close();
             }
         }
-        ImGui::SFML::Update(window, clock.restart());
 
+        window.clear(vf_scene.getBackgroundColor());
         vf_scene.draw(window); //drawing picture saved on scene
+
+        ImGui::SFML::Update(window, clock.restart());
         Draw(); // drawing app GUI
 
         ImGui::SFML::Render(window);
+        window.display();
     }
 
     ImGui::SFML::Shutdown();
