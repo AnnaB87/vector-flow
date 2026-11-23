@@ -242,28 +242,33 @@ void Scene::draw(sf::RenderTarget& target) const
 
 void Scene::infoObj()
 {
-    for(const auto& s : shapes)
+    int deleteId = -1;
+
+for (const auto& s : shapes)
+{
+    ImGui::PushID(s->getId());
+
+    ImGui::Button(s->toString().c_str());
+
+    if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
+        showObj(s->getId());
+
+    if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
+        ImGui::OpenPopup("ContextMenu");
+
+    if (ImGui::BeginPopup("ContextMenu"))
     {
-        ImGui::Button(s->toString().c_str());
+        if (ImGui::MenuItem("Delete"))
+            deleteId = s->getId();
 
-        if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) {
-            showObj(s->getId());
-        }
-
-        if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) {
-            ImGui::OpenPopup("ContextMenu");
-        }
-
-        //open menu with options
-        if (ImGui::BeginPopup("ContextMenu")) {
-            if (ImGui::MenuItem("Delete")) {
-                deleteObj((s->getId()));
-            }
-
-            ImGui::EndPopup();
-        }
+        ImGui::EndPopup();
     }
-       // ImGui::Text((s->toString()).data());
+
+    ImGui::PopID();
+}
+
+if (deleteId != -1)
+    deleteObj(deleteId);
 }
 
 void Scene::recordCommand(const std::string& cmd)

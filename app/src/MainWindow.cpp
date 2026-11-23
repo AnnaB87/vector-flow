@@ -11,35 +11,14 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_scene(s), vf_parser(p)
 
 void MainWindow::Draw()
 {
-    float menuHeight=0;
-    // drawing menu
-    if (ImGui::BeginMainMenuBar())
-    {
-        if(ImGui::BeginMenu("file")) 
-        {
-            if (ImGui::MenuItem("open")) {}
-            if (ImGui::MenuItem("save")) {}
-            if (ImGui::MenuItem("save as")) {}
-            if (ImGui::MenuItem("new")) {}
-            ImGui::EndMenu();
-        }
-        if (ImGui::BeginMenu("Info"))
-        {
-            if (ImGui::MenuItem("about")) {}
-            ImGui::EndMenu();
-        }
-        menuHeight = ImGui::GetWindowHeight(); 
-        ImGui::EndMainMenuBar();
-    }
-
     //tools on the right
-    const float panelWidth = 250.0f;
+    const float panelWidth = 300.0f;
         const auto size = window.getSize();
 
         ImGui::SetNextWindowPos(
             ImVec2(
                 static_cast<float>(size.x) - panelWidth,
-                menuHeight
+                0
             )
         );
 
@@ -149,9 +128,6 @@ void MainWindow::Draw()
         inputText[0] = '\0'; // change input to empty
     }
 
-    //displaying created gui
-    window.display();
-    window.clear(vf_scene.getBackgroundColor());
     ImGui::End();
 }
 
@@ -169,12 +145,15 @@ void MainWindow::Start()
                 window.close();
             }
         }
-        ImGui::SFML::Update(window, clock.restart());
 
+        window.clear(vf_scene.getBackgroundColor());
         vf_scene.draw(window); //drawing picture saved on scene
+
+        ImGui::SFML::Update(window, clock.restart());
         Draw(); // drawing app GUI
 
         ImGui::SFML::Render(window);
+        window.display();
     }
 
     ImGui::SFML::Shutdown();
