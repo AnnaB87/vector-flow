@@ -88,6 +88,7 @@ class Scene
 
         void validateBounds(float minX_shape, float minY_shape, float maxX_shape, float maxY_shape) const;
         sf::View createRangeView() const;
+        sf::View createRangeBoundsView() const;
         void drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, 
                    float scaleFactor, bool currentlyShowing) const;
 
