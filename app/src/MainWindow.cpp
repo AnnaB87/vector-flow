@@ -11,8 +11,6 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_scene(s), vf_parser(p)
 
 void MainWindow::Draw()
 {
-    // drawing menu
-
     //tools on the right
     const float panelWidth = 300.0f;
         const auto size = window.getSize();
