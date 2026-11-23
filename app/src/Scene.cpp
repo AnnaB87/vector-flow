@@ -28,7 +28,7 @@ void Scene::setBackground(sf::Color color)
 // creating shapes
 void Scene::addLine(float x1, float y1, float x2, float y2, sf::Color color)
 {
-    validateBounds(std::min(x1,x2), std::min(y1,y2), std::max(x1,x1), std::max(y1,y2));
+    validateBounds(std::min(x1,x2), std::min(y1,y2), std::max(x1,x2), std::max(y1,y2));
     shapes.push_back(std::make_unique<Line>(nextId++, sf::Vector2f(x1, y1), sf::Vector2f(x2, y2), color));
 }
 
@@ -222,21 +222,62 @@ void Scene::save(unsigned int w, unsigned int h, const std::string& file)
 
 void Scene::draw(sf::RenderTarget& target) const
 {
-    sf::View oldView = target.getView();
-    sf::View rangeView = createRangeView();
-    target.setView(rangeView);
+    sf::Vector2u targetSize = target.getSize();
+    if (targetSize.x == 0 || targetSize.y == 0)
+        return;
+
+    sf::RenderTexture rangeClipTexture;
+    if (!rangeClipTexture.resize(targetSize))
+    {
+        sf::View oldView = target.getView();
+        target.setView(createRangeView());
+
+        float width = std::abs(x2_range - x1_range);
+        if (width == 0.0f) width = 1.0f;
+        float scaleFactor = width / static_cast<float>(targetSize.x);
+        bool currentlyShowing = (isShowingSingle || showAllFlag) && (showClock.getElapsedTime().asSeconds() <= 0.5f);
+
+        for (const auto& s : shapes)
+            drawShape(target, s, scaleFactor, currentlyShowing);
+
+        target.setView(oldView);
+        return;
+    }
+
+    rangeClipTexture.clear(sf::Color::Transparent);
+    rangeClipTexture.setView(createRangeBoundsView());
 
     float width = std::abs(x2_range - x1_range);
     if (width == 0.0f) width = 1.0f;
-    float scaleFactor = width / static_cast<float>(target.getSize().x);
-
+    float scaleFactor = width / static_cast<float>(targetSize.x);
     bool currentlyShowing = (isShowingSingle || showAllFlag) && (showClock.getElapsedTime().asSeconds() <= 0.5f);
 
     for (const auto& s : shapes)
     {
-        drawShape(target, s, scaleFactor, currentlyShowing);
+        drawShape(rangeClipTexture, s, scaleFactor, currentlyShowing);
     }
+    rangeClipTexture.display();
 
+    sf::View oldView = target.getView();
+    sf::View userView = createRangeView();
+    target.setView(userView);
+
+    sf::Sprite clippedSprite(rangeClipTexture.getTexture());
+    sf::Vector2f topLeft = userView.getCenter() - sf::Vector2f(userView.getSize().x / 2.f, std::abs(userView.getSize().y) / 2.f);
+    sf::View fullRangeView = createRangeBoundsView();
+    sf::Vector2f fullCenter = fullRangeView.getCenter();
+    sf::Vector2f fullSize = fullRangeView.getSize();
+
+    clippedSprite.setPosition({
+        fullCenter.x - std::abs(fullSize.x) / 2.f,
+        fullCenter.y - std::abs(fullSize.y) / 2.f
+    });
+    clippedSprite.setScale({
+        std::abs(fullSize.x) / static_cast<float>(targetSize.x),
+        std::abs(fullSize.y) / static_cast<float>(targetSize.y)
+    });
+
+    target.draw(clippedSprite);
     target.setView(oldView);
 }
 
@@ -392,16 +433,21 @@ sf::View Scene::createRangeView() const
     return view;
 }
 
+sf::View Scene::createRangeBoundsView() const
+{
+    float width = x2_range - x1_range;
+    float height = y2_range - y1_range;
+    if (width == 0.0f) width = 1.0f;
+    if (height == 0.0f) height = 1.0f;
+
+    sf::View view;
+    view.setCenter(sf::Vector2f(x1_range + width / 2.0f, y1_range + height / 2.0f));
+    view.setSize(sf::Vector2f(width, -height));
+    return view;
+}
+
 void Scene::drawShape(sf::RenderTarget& target, const std::unique_ptr<Shape>& shape, float scaleFactor, bool currentlyShowing) const
 {
-    float minX = std::min(x1_range, x2_range);
-    float maxX = std::max(x1_range, x2_range);
-    float minY = std::min(y1_range, y2_range);
-    float maxY = std::max(y1_range, y2_range);
-
-    if (!shape->intersects(minX, minY, maxX, maxY))
-        return;
-
     bool shouldHighlight = currentlyShowing && (showAllFlag || shape->getId() == highlightedId);
     float baseOutline = shape->getOutlineWidth();
 
