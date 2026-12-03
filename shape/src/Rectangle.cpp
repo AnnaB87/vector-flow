@@ -1,11 +1,9 @@
 #include "Rectangle.h"
 
-//konstruktor
 Rectangle::Rectangle(int id, sf::Vector2f position, sf::Vector2f size, 
     sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth),
     position(position), size(size){}
 
-//funkcja draw
 void Rectangle::draw(sf::RenderTarget& target) const{
     sf::RectangleShape shape(size);
 
@@ -29,13 +27,11 @@ void Rectangle::draw(sf::RenderTarget& target) const{
     target.draw(shape);
 }
 
-//funkcja move
 void Rectangle::move(float x, float y){
     position.x += x;
     position.y += y;
 }
 
-//funkcja toString()
 std::string Rectangle::toString() const {
     return Shape::toString() + "Rectangle: " + ", position: (" + std::to_string(position.x) 
     + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 

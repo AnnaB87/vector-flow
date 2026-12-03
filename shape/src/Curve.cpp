@@ -1,12 +1,10 @@
 #include "Curve.h"
 
-//konstruktor
 Curve::Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, 
     float endAngle, sf::Color color, float outlineWidth) : Shape(id, color, outlineWidth), 
     center(center), radiusX(radiusX), radiusY(radiusY), startAngle(startAngle), 
     endAngle(endAngle) {}
 
-//funkcja draw
 void Curve::draw(sf::RenderTarget& target) const{
     const float PI = 3.14159265f;
     const int segments = 100;
@@ -34,13 +32,11 @@ void Curve::draw(sf::RenderTarget& target) const{
     target.draw(vertices.data(), vertices.size(), sf::PrimitiveType::LineStrip);
 }
 
-//metoda move
 void Curve::move(float x, float y) {
     center.x += x;
     center.y += y;
 }
 
-//metoda toString
 std::string Curve::toString() const {
     return Shape::toString() + "Curve: " + ", center: (" + std::to_string(center.x) + ", " 
     + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 

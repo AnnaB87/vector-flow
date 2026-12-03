@@ -6,25 +6,26 @@
 
 class Curve : public Shape {
     private:
-        sf::Vector2f center; //środek
-        float radiusX; //pozioma półoś
-        float radiusY; //pionowa półoś
-        float startAngle; //kąt początkowy łuku
-        float endAngle; //kąt końcowy łuku
+        // placement of the object
+        sf::Vector2f center; 
+        float radiusX; 
+        float radiusY; 
+        float startAngle; 
+        float endAngle; 
     
     public:
-        //konstruktor
         Curve(int id, sf::Vector2f center, float radiusX, float radiusY, float startAngle, 
             float endAngle, sf::Color color, float outlineWidth = 5.0f);
     
-        //funkcja draw()
+        // drawing object on given target
         void draw(sf::RenderTarget& target) const override;
-        //funkcja move()
-        void move(float x, float y) override;
-        //funkcja toString()
+
+        // method returning basic inforamtion about object
         std::string toString() const override;  
 
-        void resize(float, float) override;
+        // setters
+        void move(float x, float y) override;
+        void resize(float x, float y) override;
         bool intersects(float minX, float minY, float maxX, float maxY) const override;
         void rotateAround(float cx, float cy, float angleDeg) override;
 };
