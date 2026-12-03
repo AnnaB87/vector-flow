@@ -1,9 +1,7 @@
 #include "Shape.h"
 
-//konstruktor
 Shape::Shape(int id, sf::Color color, float outlineWidth) : id(id), color(color), angle(0.0f), outlineWidth(outlineWidth), fillColor(sf::Color::Transparent) {}
 
-//funkcja toString
 std::string Shape::toString() const {
    // return "ID: " + std::to_string(id) + ", color RGB: (" + std::to_string(color.r) 
    // + ", " + std::to_string(color.g) + ", " + std::to_string(color.b) + ")" + ", angle: " 
@@ -11,7 +9,6 @@ std::string Shape::toString() const {
    return "ID: " + std::to_string(id);
 }
 
-//gettery
 int Shape::getId() const {
     return id;
 }
@@ -28,7 +25,6 @@ const std::string& Shape::getTexturePath() const {
 }
 
 
-//setterys
 float Shape::getOutlineWidth() const {
     return outlineWidth;
 }
