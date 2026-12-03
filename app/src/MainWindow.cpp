@@ -5,6 +5,11 @@ MainWindow::MainWindow(Scene& s, Parser& p) : vf_scene(s), vf_parser(p)
 {
     window = sf::RenderWindow(sf::VideoMode({1800u, 900u}), "CMake SFML Project");
     window.setFramerateLimit(144);
+    sf::Image icon;
+    if (icon.loadFromFile("icon.png"))
+    {
+        window.setIcon(icon);
+    }
     if (!ImGui::SFML::Init(window))
         std::cerr << "Nie udalo sie otworzyc okna";
 }
