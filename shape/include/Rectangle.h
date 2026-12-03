@@ -6,21 +6,22 @@
 //class rectangle implementing Shape interface
 class Rectangle : public Shape{
     private:
-        sf::Vector2f position; //pozycja
-        sf::Vector2f size; //rozmiar
+        // placement of the object and size
+        sf::Vector2f position; 
+        sf::Vector2f size; 
 
     public:
-        //konstruktor
         Rectangle(int id, sf::Vector2f position, sf::Vector2f size, sf::Color color, 
             float outlineWidth = 5.0f);
 
-        //funkcja draw
+        // drawing object on given target
         void draw(sf::RenderTarget& target) const override;
-        //funkcja move()
-        void move(float x, float y) override;
-        //funkcja toString()
+
+        // method returning basic inforamtion about object
         std::string toString() const override;
 
+        // setters
+        void move(float x, float y) override;
         void resize(float, float) override;
         bool intersects(float minX, float minY, float maxX, float maxY) const override;
         void rotateAround(float cx, float cy, float angleDeg) override;

@@ -5,43 +5,43 @@
 #include <iostream>
 #include <string>
 
-//interface for classes of other shapes
-//conatains basic informations about shapes
+// interface for classes of other shapes
+// conatains basic informations about shapes
 class Shape {
     protected:
-        int id; //id
-        sf::Color color; //kolor
+        // fields with informations needed for every object, colors, borders 
+        int id; 
+        sf::Color color; 
         sf::Texture fillTexture;
         std::string texturePath;
         bool hasTexture = false;
-        float angle; //kąt
-        float outlineWidth; //obramowanie
-        sf::Color fillColor; //wypełnienie koloru
+        float angle; 
+        float outlineWidth; 
+        sf::Color fillColor; 
     
     public: 
-        //konstruktor
         Shape(int id, sf::Color color, float outlineWidth = 5.0f);
-        //destruktor 
         virtual ~Shape() = default;
 
-        //wirtualna funkcja draw()
+        // virtual methods
         virtual void draw(sf::RenderTarget& target) const = 0;
-        //wirtualna metoda move()
-        virtual void move(float x, float y) = 0;
-        //wirtualna metoda toString()
-        virtual std::string toString() const;
-        // virtual method for intersecting shapes
         virtual bool intersects(float minX, float minY, float maxX, float maxY) const = 0;
-        virtual void rotateAround(float cx, float cy, float angleDeg) = 0;
 
-        //getters
+        // getters
         int getId() const;
         sf::Color getColor() const;
         float getAngle() const;
         float getOutlineWidth() const;
         const std::string& getTexturePath() const;
+        virtual std::string toString() const;
 
-        //setters
+        // virtual move mothedos, moves object to given postion
+        virtual void move(float x, float y) = 0;
+
+        // virtual method to rotate object, relativly to given point, for given angle
+        virtual void rotateAround(float cx, float cy, float angleDeg) = 0;
+
+        // setters
         void setColor(sf::Color color);
         void setAngle(float angle);
         void setOutlineWidth(float width);
