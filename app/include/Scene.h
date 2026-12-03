@@ -15,7 +15,6 @@ class Scene
 
         // setters
         void setParser(Parser* parser){m_parser = parser;}
-
         void setRange(float x1, float y1, float x2, float y2);
         void setBackground(sf::Color color);
 
@@ -40,12 +39,12 @@ class Scene
         void showObj(int id);
         void showAll();
 
+        // delete all object saved on vector
         void clear();
 
         // files
         void write(const std::string& file); // not finished
         void read(const std::string& file);  // reads commends
-        //to fix, doesn't work ):
         void save(unsigned int w, unsigned int h, const std::string& file); 
 
         //drawing and writing info about objects
