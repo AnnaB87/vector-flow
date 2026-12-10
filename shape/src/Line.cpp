@@ -1,11 +1,9 @@
 #include "Line.h"
 #include <iostream>
 
-//konstruktor
 Line::Line(int id, sf::Vector2f start, sf::Vector2f end, sf::Color color, 
     float outlineWidth) : Shape(id, color, outlineWidth), start(start), end(end){}
 
-//funkcja draw
 void Line::draw(sf::RenderTarget& target) const{
     float dx = end.x - start.x;
     float dy = end.y - start.y;
@@ -33,7 +31,6 @@ void Line::draw(sf::RenderTarget& target) const{
     target.draw(shape);
 }
 
-//funkcja move
 void Line::move(float x, float y) {
     start.x += x;
     start.y += y;
@@ -42,7 +39,6 @@ void Line::move(float x, float y) {
     end.y += y;
 }
 
-//funkcja toString
 std::string Line::toString() const {
     return Shape::toString() + "Line: " + ", start: (" + std::to_string(start.x) 
     + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " 

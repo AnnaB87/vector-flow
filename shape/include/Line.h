@@ -19,6 +19,7 @@ class Line : public Shape{
         // drawing object on given target
         void draw(sf::RenderTarget& target) const override;
 
+        // method returning basic inforamtion about object
         std::string toString() const override;
 
         // setters

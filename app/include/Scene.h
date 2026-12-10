@@ -74,7 +74,7 @@ class Scene
     private:
         std::vector<std::string> commandHistory;
         std::vector<std::unique_ptr<Shape>> shapes; // list of all shapes
-        float x1_range, x2_range, y1_range, y2_range;
+        float x1_range, x2_range, y1_range, y2_range; 
         sf::Color backgroundColor; 
         int nextId; // unique ids
         Parser* m_parser = nullptr;

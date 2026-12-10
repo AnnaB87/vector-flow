@@ -13,13 +13,13 @@ class Ellipse : public Shape{
         float radiusY; 
 
     public:
-        //konstruktor
         Ellipse(int id, sf::Vector2f center, float radiusX, float radiusY, sf::Color color, 
             float outlineWidth = 5.0f);
 
         // drawing object on given target
         void draw(sf::RenderTarget& target) const override;
 
+        // method returning basic inforamtion about object
         std::string toString() const override;
 
         // setters
