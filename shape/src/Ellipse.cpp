@@ -38,9 +38,7 @@ void Ellipse::move(float x, float y) {
 }
 
 std::string Ellipse::toString() const {
-    return Shape::toString() + "Ellipse: " + ", center: (" + std::to_string(center.x) + ", " 
-    + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
-    + std::to_string(radiusY);
+    return Shape::toString() + "Ellipse";
 }
 
 void Ellipse::resize(float change_x, float change_y) 

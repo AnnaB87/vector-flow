@@ -38,10 +38,7 @@ void Curve::move(float x, float y) {
 }
 
 std::string Curve::toString() const {
-    return Shape::toString() + "Curve: " + ", center: (" + std::to_string(center.x) + ", " 
-    + std::to_string(center.y) + "), radius X: " + std::to_string(radiusX) + ", radius Y: " 
-    + std::to_string(radiusY) + ", start angle: " + std::to_string(startAngle) + ", end angle: " 
-    + std::to_string(endAngle);
+    return Shape::toString() + "Curve";
 }
 
 void Curve::resize(float change_x, float change_y) 

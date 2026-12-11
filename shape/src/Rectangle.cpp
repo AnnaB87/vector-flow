@@ -33,9 +33,10 @@ void Rectangle::move(float x, float y){
 }
 
 std::string Rectangle::toString() const {
-    return Shape::toString() + "Rectangle: " + ", position: (" + std::to_string(position.x) 
-    + ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 
-    + std::to_string(size.y) + ")";
+    return Shape::toString() + "Rectangle " + std::to_string(position.x) 
+    + ", " + std::to_string(position.y);// + ", position: (" + std::to_string(position.x) 
+    //+ ", " + std::to_string(position.y) + "), size: (" + std::to_string(size.x) + ", " 
+    //+ std::to_string(size.y) + ")";
 }
 
 void Rectangle::resize(float change_x, float change_y) 

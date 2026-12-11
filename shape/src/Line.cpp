@@ -44,9 +44,7 @@ void Line::move(float x, float y) {
 
 //funkcja toString
 std::string Line::toString() const {
-    return Shape::toString() + "Line: " + ", start: (" + std::to_string(start.x) 
-    + ", " + std::to_string(start.y) + "), end: (" + std::to_string(end.x) + ", " 
-    + std::to_string(end.y) + ")";
+    return Shape::toString() + "Line";
 }
 
 void Line::resize(float change_x, float change_y) 

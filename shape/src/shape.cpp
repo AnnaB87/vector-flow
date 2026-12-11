@@ -6,7 +6,7 @@ std::string Shape::toString() const {
    // return "ID: " + std::to_string(id) + ", color RGB: (" + std::to_string(color.r) 
    // + ", " + std::to_string(color.g) + ", " + std::to_string(color.b) + ")" + ", angle: " 
    // + std::to_string(angle) + ", outline width: " + std::to_string(outlineWidth);
-   return "ID: " + std::to_string(id);
+   return "ID: " + std::to_string(id) + " ";
 }
 
 int Shape::getId() const {
