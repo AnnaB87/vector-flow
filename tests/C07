@@ -1,0 +1,6 @@
+unknown 1 2 3
+circle abc 100 50 FF0000
+move 999 10 20
+delete 999
+rectangle 100 100 200
+background XYZ
