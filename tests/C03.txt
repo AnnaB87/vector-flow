@@ -1,0 +1,2 @@
+fill 2 FF0000
+fill 4 00FFFF

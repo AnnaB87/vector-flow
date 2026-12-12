@@ -1,0 +1,5 @@
+clear
+range 0 0 800 600
+background FFFFFF
+rectangle 200 200 400 400 00FFFF
+zoom 100 100 500 500

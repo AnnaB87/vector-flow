@@ -1,0 +1,8 @@
+clear
+range 0 0 800 600
+background FFFFFF
+line 50 50 200 200 FF0000
+rectangle 250 100 400 250 0000FF
+circle 500 200 50 00FF00
+ellipse 300 400 80 40 FF00FF
+arc 500 400 100 50 0 180 FFFF00
