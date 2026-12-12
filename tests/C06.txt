@@ -1,0 +1,8 @@
+clear
+range 0 0 800 600
+circle 200 200 50 FF0000
+rectangle 300 300 100 80 0000FF
+move 1 20 30
+write test.txt
+clear
+read test.txt
