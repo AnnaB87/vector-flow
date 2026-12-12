@@ -1,0 +1,4 @@
+unzoom
+color 1 FF00FF
+outline 1 10
+texture 1 grass.jpg
