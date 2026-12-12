@@ -2,9 +2,9 @@ Instrukcja obsługi: Wczytujemy po kolei testy C01-C07. Następnie wczytujemy CR
 
 Ścieżka do wczytania zakładając strukture:
 .
-├── README.md
-├── docs
-├── src
-└── tests
+├── README.md <br>
+├── docs <br>
+├── src <br>
+└── tests <br>
 
 ../../tests/nazwa_testu
