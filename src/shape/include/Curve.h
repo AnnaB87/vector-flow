@@ -4,6 +4,7 @@
 #include <cmath>
 #include <vector>
 
+// class implemnting interface Shape
 class Curve : public Shape {
     private:
         // placement of the object
